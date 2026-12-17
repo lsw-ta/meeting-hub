@@ -7,7 +7,7 @@ LW approved hosting the site outside the company.
 
 ## Where it lives
 - This repo is the source of truth. GitHub Pages serves the `main` branch root:
-  https://lsw-ta.github.io/lw-meeting-hub/ (`.nojekyll` makes Pages serve the files as they are).
+  https://lsw-ta.github.io/meeting-hub/ (`.nojekyll` makes Pages serve the files as they are).
 - Push straight to `main`; there's no build step. Pages updates a minute or two after a push.
 - An older preview copy lives as a claude.ai artifact (https://claude.ai/artifact/BwWC1WveUb5pngUtczwxhr).
   It is no longer updated unless someone asks.
