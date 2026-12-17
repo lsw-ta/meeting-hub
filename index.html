@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>All-Company Meeting Hub</title>
-<meta name="description" content="Dates by role, hotel booking, agenda, evening events and questions for the Landscape Workshop All Company Meeting 2027 in Birmingham.">
+<meta name="description" content="Dates by role, hotel booking, schedule, the evening event and questions for the Landscape Workshop All Company Meeting 2027 in Birmingham.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1a325d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Landscape Workshop All Company Meeting 2027">
-<meta property="og:description" content="Your dates by role, hotel booking, evening events and answers to common questions. February 22–26, 2027, Sheraton Birmingham.">
+<meta property="og:description" content="Your dates by role, hotel booking, the evening event and answers to common questions. February 23–26, 2027, Sheraton Birmingham.">
 <meta property="og:image" content="https://lsw-ta.github.io/meeting-hub/img/bham-skyline.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -271,16 +271,7 @@ html.m-enter.m-enter-done .hero__copy [data-rise] { opacity: 1; transform: none;
 .frame { position: relative; overflow: hidden; background: var(--g-alt); margin: 0; }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter 1.6s ease; }
 a.frame:hover img, a:hover > .frame img { transform: scale(1.03); }
-.frame--video { aspect-ratio: 16 / 9; }
-.video-placeholder {
-  aspect-ratio: 16 / 9; background: var(--g-alt); border: 1px solid var(--line);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1); text-align: center; padding: var(--s-5);
-}
-.video-placeholder__play { width: 64px; height: 64px; border-radius: 50%; background: var(--band); color: var(--band-ink); display: grid; place-items: center; margin-bottom: var(--s-3); }
-.video-placeholder__play svg { width: 22px; height: 22px; margin-left: 3px; }
-.video-placeholder__title { font: 700 22px/1.2 var(--font-display); color: var(--heading); }
-
-/* start here: steps and video on the left, the bulletin board beside them, pinned in view while the section scrolls */
+/* start here: steps on the left, the bulletin board beside them, pinned in view while the section scrolls */
 .start-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "head board" "steps board"; column-gap: var(--s-8); }
 .start-head { grid-area: head; }
 .start-steps { grid-area: steps; }
@@ -325,11 +316,6 @@ a.frame:hover img, a:hover > .frame img { transform: scale(1.03); }
 }
 @media (max-width: 1023px) { .board { position: static; margin-top: var(--s-7); } }
 @media (max-width: 639px) { .board { border-width: 8px; padding: var(--s-4) var(--s-4) var(--s-5); } .note { padding: 26px 18px 18px; } }
-.frame--video .video-slot {
-  position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
-  background: var(--band); color: var(--band-ink); padding: 12px 16px; font-size: var(--t-small); font-weight: 500;
-}
-.frame--video .video-slot svg { width: 14px; height: 14px; }
 html.js-develop [data-develop] img { filter: grayscale(.9) contrast(.92) brightness(1.04); }
 html.js-develop [data-develop].is-developed img { filter: none; }
 
@@ -566,7 +552,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#home" aria-label="Landscape Workshop, meeting hub home"><img src="img/lw-logo.png" alt="Landscape Workshop" width="640" height="121"></a>
     <nav class="nav__links" aria-label="Main">
-      <a class="nav__link" href="#agenda" data-nav="agenda">Breakout agenda</a>
+      <a class="nav__link" href="#agenda" data-nav="agenda">Conference schedule</a>
       <a class="nav__link" href="#events" data-nav="events">Events</a>
       <a class="nav__link" href="#questions" data-nav="questions">Have Questions?</a>
       <a class="nav__link" href="#birmingham" data-nav="birmingham">Birmingham</a>
@@ -580,8 +566,8 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
 <div class="sheet" id="sheet">
   <div class="wrap">
     <a class="sheet__row" href="#home" data-nav="home">Home</a>
-    <a class="sheet__row" href="#agenda" data-nav="agenda">Breakout agenda</a>
-    <a class="sheet__row" href="#events" data-nav="events">Evening events</a>
+    <a class="sheet__row" href="#agenda" data-nav="agenda">Conference schedule</a>
+    <a class="sheet__row" href="#events" data-nav="events">Evening event</a>
     <a class="sheet__row" href="#questions" data-nav="questions">Have Questions?</a>
     <a class="sheet__row" href="#birmingham" data-nav="birmingham">Birmingham</a>
     <a class="btn btn--primary" href="#hotel" data-nav="hotel">Book your room</a>
@@ -590,11 +576,10 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
 
 <main id="top" class="has-draft">
   <details class="draft">
-    <summary class="wrap">Draft for review: 4 items left before launch</summary>
+    <summary class="wrap">Draft for review: 3 items left before launch</summary>
     <div class="wrap">
       <ol>
-        <li>The breakout agenda for Tuesday, February 23, and any Wednesday sessions, once it's set.</li>
-        <li>The Start Here video, once it's made.</li>
+        <li>The conference schedule for Tuesday, February 23, and Wednesday, February 24, once it's set.</li>
         <li>Connecting the question form to the talent team's inbox at launch.</li>
         <li>The Start Here registration table's location and hours, under When you arrive.</li>
       </ol>
@@ -608,9 +593,9 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
         <div class="grid">
           <div class="span-6 hero__copy">
             <p class="eyebrow" data-rise style="--i:0">Thanks for joining us in Birmingham</p>
-            <h1 id="home-h" data-rise style="--i:1">Landscape Workshop All Company Meeting</h1>
-            <p class="hero__sub" data-rise style="--i:2">February 2027</p>
-            <p class="lead" data-rise style="--i:3">Your start and end times depend on your role. They are listed below and on your booking page.</p>
+            <h1 id="home-h" data-rise style="--i:1">Landscape Workshop 2027 Conference</h1>
+            <p class="hero__sub" data-rise style="--i:2">February 23–24</p>
+            <p class="lead" data-rise style="--i:3">Start and end times are listed below and on your booking page.</p>
             <div class="btn-row" data-rise style="--i:4"><a class="btn btn--primary" id="hero-cta" href="#hotel">Book your room<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
           </div>
           <div class="span-6 start-7 hero__photo frame">
@@ -629,19 +614,13 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     <section class="section" aria-labelledby="start-h">
       <div class="wrap start-grid">
           <div class="section-head start-head">
-            <h2 id="start-h">Start here. <span class="muted">Four things to do first.</span></h2>
+            <h2 id="start-h">Start here. <span class="muted">Three things to do first.</span></h2>
             <p class="measure">This hub has your meeting dates by role, the hotel booking link, the FAQ, evening team events and a place to send questions.</p>
           </div>
           <ol class="steps start-steps">
-            <li><div><h3>Look through the hub</h3><p class="muted">Find your dates by role, the <a class="link" href="#events">evening events</a> and, once it's posted, the <a class="link" href="#agenda">breakout agenda</a>.</p></div></li>
+            <li><div><h3>Look through the hub</h3><p class="muted">Find your dates by role, the <a class="link" href="#events">evening event</a> and, once it's posted, the <a class="link" href="#agenda">conference schedule</a>.</p></div></li>
             <li><div><h3>Read the FAQ</h3><p class="muted">Attendance, dress code, meals and travel are answered on the <a class="link" href="#questions">Have Questions?</a> tab.</p></div></li>
-            <li><div><h3>Watch the Start Here video</h3><p class="muted">A short walk-through of the meeting. Please watch it before you book. It's on its way and will play here.</p>
-              <div class="video-placeholder" style="margin-top: var(--s-4)">
-                <span class="video-placeholder__play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2.2v9.6L11.5 7z" fill="currentColor"/></svg></span>
-                <p class="video-placeholder__title">Start Here video</p>
-                <p class="muted">Coming soon</p>
-              </div></div></li>
-            <li><div><h3>Book your hotel room</h3><p class="muted">After you've watched the video, and only once your travel is confirmed. The booking link closes January 18.</p></div></li>
+            <li><div><h3>Book your hotel room</h3><p class="muted">Only once your travel is confirmed. The booking link closes January 18.</p></div></li>
           </ol>
         <aside class="board" aria-labelledby="news-h">
           <div class="board__head"><h2 id="news-h">Announcements</h2><p>Updates from the meeting team</p></div>
@@ -654,7 +633,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
       <div class="wrap">
         <div class="section-head">
           <h2 id="roles-h">Start and end times by role</h2>
-          <p class="muted measure">Plan to arrive by your start time. Your full schedule, with meals and evening events, is on your booking page.</p>
+          <p class="muted measure">Plan to arrive by your start time. Your full schedule, with meals and the evening event, is on your booking page.</p>
         </div>
         <table class="roles">
           <thead><tr><th scope="col">Role</th><th scope="col">Starts</th><th scope="col">Ends</th></tr></thead>
@@ -715,7 +694,6 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
               <option value="">Choose your role</option>
               <option value="exec">VPs / DOOs / Execs</option>
               <option value="gm">General Managers</option>
-              <option value="am">Account Managers</option>
               <option value="install">Install</option>
               <option value="newbdm">New Business Development Managers (started after 10/5)</option>
               <option value="bdm">Business Development Managers</option>
@@ -758,17 +736,17 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
   <div class="view" id="view-agenda" data-view="agenda" hidden>
     <header class="page-head">
       <div class="wrap">
-        <h1>Breakout agenda</h1>
-        <p class="lead measure">Breakout rooms and times will be posted here.</p>
+        <h1>Conference schedule</h1>
+        <p class="lead measure">Session rooms and times will be posted here.</p>
       </div>
     </header>
-    <section class="section" style="padding-top: 0" aria-label="Agenda status">
+    <section class="section" style="padding-top: 0" aria-label="Schedule status">
       <div class="wrap">
         <div class="notice">
           <svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="17" height="15.5" rx="1"/><path d="M2.5 9h17M7 2v4M15 2v4"/></svg>
           <div class="stack-3">
-            <p class="lead"><strong>Agenda under construction.</strong> Check back later.</p>
-            <p class="muted measure">Until then, your start and end times, meals and evening events are listed under your role on the <a class="link" href="#hotel">Book your room</a> page.</p>
+            <p class="lead"><strong>Schedule under construction.</strong> Check back later.</p>
+            <p class="muted measure">Until then, your start and end times, meals and the evening event are listed under your role on the <a class="link" href="#hotel">Book your room</a> page.</p>
           </div>
         </div>
       </div>
@@ -779,8 +757,8 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
   <div class="view" id="view-events" data-view="events" hidden>
     <header class="page-head">
       <div class="wrap">
-        <h1>Evening team events</h1>
-        <p class="lead measure">Three nights out in downtown Birmingham, each from 6 to 8 PM with dinner included.</p>
+        <h1>Evening team event</h1>
+        <p class="lead measure">One night out together in Birmingham: Topgolf on Tuesday, February 23, from 6 to 8 PM with dinner included.</p>
       </div>
     </header>
     <section class="section" style="padding-top: 0" aria-label="Events">
@@ -809,7 +787,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
       <div class="wrap grid">
         <div class="span-4 stack-4">
           <h2 id="ask-h">Didn't find your answer? <span class="muted">Send your question here.</span></h2>
-          <p class="muted">Questions go to the talent team's shared inbox. Questions about travel go to your GM.</p>
+          <p class="muted">Questions go to the talent team's shared inbox. Travel arrangements are the responsibility of the attendee.</p>
         </div>
         <form class="form span-7 start-6" id="ask" novalidate>
           <div class="form__row">
@@ -824,7 +802,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
           <div class="field"><label for="q-role">Your role</label>
             <select id="q-role" name="role">
               <option value="">Choose your role</option>
-              <option>VPs / DOOs / Execs</option><option>General Managers</option><option>Account Managers</option><option>Install</option>
+              <option>VPs / DOOs / Execs</option><option>General Managers</option><option>Install</option>
               <option>New Business Development Managers</option><option>Business Development Managers</option>
             </select></div>
           <div class="field"><label for="q-text">Your question</label>
@@ -843,7 +821,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     <header class="page-head">
       <div class="wrap">
         <h1>Getting to Birmingham</h1>
-        <p class="lead measure">The airport and the hotel. Our team doesn't handle travel, so please talk to your GM about flights and rental cars.</p>
+        <p class="lead measure">The airport and the hotel. Travel arrangements are the responsibility of the attendee.</p>
       </div>
     </header>
     <section class="section" style="padding-top: 0" aria-label="Airport and hotel">
@@ -856,7 +834,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
               <li><span class="rows__name">Airport code</span><span class="rows__value">BHM</span></li>
               <li><span class="rows__name">To the hotel</span><span class="rows__value">About 5 miles by car</span></li>
               <li><span class="rows__name">Getting there</span><span class="rows__value">Uber or another rideshare</span></li>
-              <li><span class="rows__name">Flights and rental cars</span><span class="rows__value">Ask your GM</span></li>
+              <li><span class="rows__name">Flights and rental cars</span><span class="rows__value">Booked by each attendee</span></li>
             </ul>
             <p style="margin-top: var(--s-4)"><a class="link" href="https://www.openstreetmap.org/search?query=Birmingham-Shuttlesworth%20International%20Airport">Get directions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
           </div>
@@ -888,12 +866,12 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     <div class="closing__links">
       <div class="closing__brand">
         <img src="img/lw-logo.png" alt="Landscape Workshop" width="640" height="121" loading="lazy">
-        <p>All Company Meeting 2027, February 22 to 26, at the Sheraton Birmingham in Uptown.</p>
+        <p>All Company Meeting 2027, February 23 to 26, at the Sheraton Birmingham in Uptown.</p>
       </div>
       <ul class="closing__nav">
         <li><a href="#hotel">Book your room</a></li>
-        <li><a href="#agenda">Breakout agenda</a></li>
-        <li><a href="#events">Evening events</a></li>
+        <li><a href="#agenda">Conference schedule</a></li>
+        <li><a href="#events">Evening event</a></li>
         <li><a href="#questions">Have Questions?</a></li>
         <li><a href="#birmingham">Birmingham</a></li>
       </ul>
@@ -934,53 +912,42 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
   'use strict';
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var BOOK_URL = 'https://book.passkey.com/event/51360736/owner/16607/home';
-  var ALL = ['exec', 'gm', 'am', 'install', 'newbdm', 'bdm'];
+  var ALL = ['exec', 'gm', 'install', 'newbdm', 'bdm'];
   var ROLE_NAMES = {
-    exec: 'VPs / DOOs / Execs', gm: 'General Managers', am: 'Account Managers', install: 'Install',
+    exec: 'VPs / DOOs / Execs', gm: 'General Managers', install: 'Install',
     newbdm: 'New Business Development Managers', bdm: 'Business Development Managers'
   };
   var DAYS = [
-    { id: 'mon', short: 'Mon', date: 'Feb 22', long: 'Monday, Feb 22' },
     { id: 'tue', short: 'Tue', date: 'Feb 23', long: 'Tuesday, Feb 23' },
     { id: 'wed', short: 'Wed', date: 'Feb 24', long: 'Wednesday, Feb 24' },
     { id: 'thu', short: 'Thu', date: 'Feb 25', long: 'Thursday, Feb 25' },
     { id: 'fri', short: 'Fri', date: 'Feb 26', long: 'Friday, Feb 26' }
   ];
   var ITEMS = [
-    { d: 'mon', t: '', what: 'Breakfast', kind: 'meal', who: ['exec'], label: 'VPs, DOOs and execs' },
-    { d: 'mon', t: '9:00 AM', what: 'Meeting starts', kind: 'session', who: ['exec'], label: 'VPs, DOOs and execs' },
-    { d: 'mon', t: '', what: 'Lunch', kind: 'meal', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'GMs and above, all BDMs' },
-    { d: 'mon', t: '12:00 PM', what: 'GMs and all BDMs start', kind: 'session', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'GMs and above, all BDMs' },
-    { d: 'mon', t: '6:00 PM', e: '8:00 PM', what: 'Paramount', kind: 'evening', who: ['exec', 'gm'], label: 'GMs, VPs, DOOs and execs' },
-    { d: 'mon', t: '6:00 PM', e: '8:00 PM', what: 'Monday Night Brewing', kind: 'evening', who: ['bdm', 'newbdm'], label: 'All BDMs' },
-    { d: 'tue', t: '', what: 'Breakfast', kind: 'meal', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'Everyone at the hotel' },
-    { d: 'tue', t: '8:00 AM', what: 'Morning session', kind: 'session', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'Everyone who arrived Monday: GMs and above, all BDMs' },
-    { d: 'tue', t: '', what: 'Lunch', kind: 'meal', who: ALL, label: 'Served before the 12 PM All Company session' },
-    { d: 'tue', t: '12:00 PM', what: 'All Company session', kind: 'session', who: ALL, label: 'Account Managers and Install join' },
+    { d: 'tue', t: '8:00 AM', e: '9:00 AM', what: 'Breakfast', kind: 'meal', who: ALL, label: 'Everyone' },
+    { d: 'tue', t: '9:00 AM', e: '5:00 PM', what: 'Conference sessions', kind: 'session', who: ALL, label: 'Everyone' },
+    { d: 'tue', t: '12:00 PM', e: '1:00 PM', what: 'Lunch', kind: 'meal', who: ALL, label: 'Everyone' },
     { d: 'tue', t: '6:00 PM', e: '8:00 PM', what: 'Topgolf', kind: 'evening', who: ALL, label: 'Everyone' },
-    { d: 'wed', t: '', what: 'Breakfast', kind: 'meal', who: ALL, label: 'Everyone' },
-    { d: 'wed', t: '8:00 AM', what: 'All Company session', kind: 'session', who: ALL, label: 'Everyone' },
-    { d: 'wed', t: '12:00 PM', what: 'Meeting ends', kind: 'end', who: ['exec', 'gm', 'am', 'install', 'bdm'], label: 'Everyone except New BDMs. No lunch served.' },
+    { d: 'wed', t: '8:00 AM', e: '9:00 AM', what: 'Breakfast', kind: 'meal', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '9:00 AM', e: '12:00 PM', what: 'Conference sessions', kind: 'session', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '12:00 PM', what: 'To-go lunch', kind: 'meal', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '12:00 PM', what: 'Meeting ends', kind: 'end', who: ['exec', 'gm', 'install', 'bdm'], label: 'Everyone except New BDMs' },
     { d: 'wed', t: '12:00 PM', what: 'Afternoon sessions', kind: 'session', who: ['newbdm'], label: 'TBD' },
     { d: 'thu', t: '', what: 'Breakfast', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
     { d: 'thu', t: '8:00 AM', e: '5:00 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'Full day' },
     { d: 'thu', t: '', what: 'Lunch', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
     { d: 'fri', t: '', what: 'Breakfast', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
-    { d: 'fri', t: '8:00 AM', e: '4:30 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'New BDMs' },
+    { d: 'fri', t: '8:00 AM', e: '6:30 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'New BDMs' },
     { d: 'fri', t: '', what: 'Lunch', kind: 'meal', who: ['newbdm'], label: 'At the hotel' }
   ];
   var SPANS = {
-    exec: { start: 'Mon, Feb 22 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM',
-      early: 'Your meeting begins at 9:00 AM on Monday. If you can\u2019t fly in that morning, plan to arrive Sunday, Feb 21.' },
-    gm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
-    bdm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
-    newbdm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Fri, Feb 26 at 4:30 PM' },
-    am: { start: 'Tue, Feb 23 at 12:00 PM', note: 'Lunch is served before the 12 PM start', end: 'Wed, Feb 24 at 12:00 PM' },
-    install: { start: 'Tue, Feb 23 at 12:00 PM', note: 'Lunch is served before the 12 PM start', end: 'Wed, Feb 24 at 12:00 PM' }
+    exec: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
+    gm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
+    bdm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
+    newbdm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Fri, Feb 26 at 6:30 PM' },
+    install: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' }
   };
   var EVENTS = [
-    { name: 'Paramount', day: 'Monday, Feb 22', what: 'Bar and arcade in downtown Birmingham', who: 'GMs, VPs, DOOs and execs', addr: '200 20th St N, Birmingham, AL 35203', site: 'https://paramountbirmingham.com/' },
-    { name: 'Monday Night Brewing', day: 'Monday, Feb 22', what: 'The brewery’s Birmingham Social Club', who: 'All BDMs', addr: '14 12th St S, Birmingham, AL 35233', site: 'https://mondaynightbrewing.com/location/social-club/' },
     { name: 'Topgolf', day: 'Tuesday, Feb 23', what: 'Driving range bays with dinner', who: 'Everyone', addr: '1111 24th St N, Birmingham, AL 35234', site: 'https://topgolf.com/us/birmingham/' }
   ];
   var RULES = [
@@ -991,11 +958,11 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     'Questions about the booking link or the hotel? <a class="link" href="#questions" data-to-form>Send us your question</a> on the Have Questions? tab.'
   ];
   var FAQ = [
-    { q: 'Is attendance required for all sessions?', home: 1, a: ['Yes. Every session is required. Attendance is tracked by scanning the barcode on your name tag at the door of each meeting room.'],
-      k: ['attend', 'attendance', 'required', 'require', 'mandatory', 'skip', 'miss', 'session', 'barcode', 'badge', 'name tag', 'scan', 'leave early'] },
+    { q: 'Is attendance required for all sessions?', home: 1, a: ['Yes. Every session is required.'],
+      k: ['attend', 'attendance', 'required', 'require', 'mandatory', 'skip', 'miss', 'session', 'leave early'] },
     { q: 'What should I wear?', home: 1, a: ['Business casual. Khakis and LW-branded polos are fine.', 'Bring a jacket. The hotel’s temperature goes up and down all day.'],
       k: ['dress', 'wear', 'attire', 'clothes', 'clothing', 'jacket', 'polo', 'khaki', 'casual', 'jeans', 'cold', 'temperature', 'shoes'] },
-    { q: 'How do I book flights, rental cars and other travel?', home: 1, a: ['Our team doesn’t handle transportation. Please talk to your GM about travel arrangements.'],
+    { q: 'How do I book flights, rental cars and other travel?', home: 1, a: ['Travel arrangements are the responsibility of the attendee.'],
       k: ['flight', 'fly', 'airline', 'plane', 'rental', 'car', 'travel', 'uber', 'lyft', 'drive', 'driving', 'transportation', 'mileage', 'gas', 'reimburse'] },
     { q: 'Where do I park?', a: ['In the Sheraton’s parking deck. Landscape Workshop covers the cost.'],
       k: ['park', 'parking', 'deck', 'garage', 'valet', 'lot', 'car', 'drive', 'driving'] },
@@ -1003,7 +970,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
       k: ['book', 'booking', 'deadline', 'last day', 'room', 'hotel', 'reservation', 'reserve', 'january', 'expire', 'link', 'ramp', 'card', 'night', 'check in', 'check-in'] },
     { q: 'What time is hotel check-in and check-out?', a: ['Check-in starts at 4 PM. Check-out is 11 AM on the day you leave.'],
       k: ['check in', 'check-in', 'checkin', 'check out', 'check-out', 'checkout', 'arrive', 'arrival', 'early', 'late', 'luggage', 'bags', 'leave', 'depart'] },
-    { q: 'What meals are provided?', a: ['Breakfast, lunch, snacks and drinks are available at the hotel during the meeting. The meals for your group are listed under your role on the <a class="link" href="#hotel">Book your room</a> page.', 'The evening events include dinner.'],
+    { q: 'What meals are provided?', a: ['Breakfast, lunch, snacks and drinks are available at the hotel during the meeting.', 'The evening event includes dinner.'],
       k: ['meal', 'meals', 'food', 'breakfast', 'lunch', 'dinner', 'snack', 'eat', 'drink', 'drinks', 'coffee', 'refreshment', 'hungry'] },
     { q: 'Can you accommodate food allergies?', a: ['Every meal includes a vegetarian option, but it’s usually limited.', 'If you have a severe allergy, please <a class="link" href="#questions" data-to-form>send us a question</a> to let us know.'],
       k: ['allergy', 'allergies', 'allergic', 'vegetarian', 'vegan', 'gluten', 'dietary', 'diet', 'nut', 'dairy', 'celiac', 'kosher', 'halal'] }

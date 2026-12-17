@@ -1,6 +1,7 @@
 # LW All Company Meeting 2027 hub
 
-The event website for Landscape Workshop's All Company Meeting: February 22–26, 2027, at the Sheraton
+The event website for Landscape Workshop's 2027 Conference (the All Company Meeting): February 23–24, 2027
+(New BDMs through Feb 26), at the Sheraton
 Birmingham, about 400 attendees. The meeting organizer on the talent team owns the content; her original notes
 are the Google Drive doc "All-Company Meeting Hub" (the Drive folder "mer hub" has the LW logos).
 LW approved hosting the site outside the company.
@@ -18,7 +19,7 @@ LW approved hosting the site outside the company.
   `vulcan.jpg` (Birmingham tab), `favicon.png` (LW tree mark on navy). Photo credits are in the footer.
 
 ## How the page works
-Tabs are hash-routed views: `#home`, `#hotel` (Book your room), `#agenda`, `#events`, `#questions`
+Tabs are hash-routed views: `#home`, `#hotel` (Book your room), `#agenda` (Conference schedule), `#events`, `#questions`
 (Have Questions?), `#birmingham`. `#faq` and `#calendar` redirect to `#questions` and `#agenda`.
 Most content is in arrays near the top of the script; edit those rather than the markup:
 - `ITEMS`: the day-by-day schedule, each with the roles it applies to (`who`).
@@ -36,24 +37,28 @@ Volkhov headings, Libre Franklin body text. LW navy `#1a325d`, logo green `#609f
 light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the existing look when editing.
 
 ## Decisions so far
-- Schedule: Execs start Mon 9 AM. GMs and all BDMs start Mon 12 PM; BDMs' Tuesday meetings begin at 8 AM
-  (their arrival stays Monday at 12, so booking info doesn't change). Account Managers and Install start
-  Tue 12 PM, with lunch served before. Everyone ends Wed 12 PM except New BDMs (started after 10/5):
-  Wednesday afternoon TBD, Thu 8–5, Fri 8–4:30, breakfast and lunch Thu and Fri. Meal times aren't shown.
-- Evening events, all 6–8 PM with dinner included: Paramount Monday (GMs, VPs, DOOs, execs), Monday Night
-  Brewing Monday (all BDMs), Topgolf Tuesday (everyone).
+- Header: "Landscape Workshop 2027 Conference", subheading "February 23–24" ("All Company" taken out of the
+  header, Dec 2026).
+- Schedule (changed Dec 2026): Monday Feb 22 is removed and Account Managers no longer attend. Everyone (execs,
+  GMs, Install, all BDMs) runs Tue 9 AM–5 PM and Wed 9 AM–12 PM, and leaves Wed after 12. Breakfast 8–9 AM Tue and
+  Wed; lunch 12–1 PM Tue; to-go lunches for everyone at 12 PM Wed. New BDMs (started after 10/5) stay: Wednesday
+  afternoon TBD, Thu 8–5, Fri 8 AM–6:30 PM, breakfast and lunch Thu and Fri (no times given).
+- Evening event: Topgolf, Tuesday 6–8 PM, everyone, dinner included. Paramount and Monday Night Brewing were
+  dropped with Monday.
 - Hotel: check-in 4 PM, check-out 11 AM. Parking in the hotel's deck, cost covered by LW. The Passkey booking
   link closes January 18; after that people book with the Sheraton directly on their Ramp card.
-- Home: banner with layered green hills and scroll depth; "Start here" (4 steps, the video is step 3, before
-  booking) with the Announcements board beside it; start and end times by role; the hotel with a booking
+- Home: banner with layered green hills and scroll depth; "Start here" (3 steps; the Start Here video was
+  removed) with the Announcements board beside it; start and end times by role; the hotel with a booking
   countdown and "When you arrive"; three FAQ cards linking to Have Questions?.
 - Restaurants and venue photos were removed on purpose. The Microsoft Forms survey is no longer used.
-- Questions go to the talent team's shared inbox, talent@landscapeworkshop.com. Travel questions go to GMs.
+- Questions go to the talent team's shared inbox, talent@landscapeworkshop.com. Travel arrangements are the
+  responsibility of the attendee (no more "talk to your GM").
+- FAQ: no barcode attendance tracking; the meals answer no longer points to the booking page.
 
 ## Still open
-1. Breakout agenda: the All Company day is Tuesday, Feb 23, with some breakouts usually Wednesday.
-   The tab says "Agenda under construction" until then.
-2. The Start Here video (step 3 on home has a placeholder).
+1. Conference schedule (renamed from "Breakout agenda"): Tue Feb 23 and Wed Feb 24 sessions. The tab says
+   "Schedule under construction" until then.
+2. (Closed: the Start Here video was dropped.)
 3. The Start Here registration table's location and hours ("When you arrive" says "coming soon").
 4. Sending the question form to talent@. GitHub Pages can't receive form posts, so this needs a form service
    (for example Formspree, Web3Forms or FormSubmit); wire it into the form's submit handler, which today only
@@ -64,7 +69,8 @@ light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the e
    meeting.landscapeworkshop.com) is also free but needs LW IT to add a CNAME record pointing to
    `lsw-ta.github.io`, then set it under Settings > Pages. A separate domain costs roughly $10–20 a year.
 7. Raised, not decided: check-out is 11 AM but Wednesday's session ends at 12 PM (New BDMs end Friday at
-   4:30), and GMs and BDMs arrive at noon Monday, before 4 PM check-in. Bag storage or late check-out would
+   6:30 PM), and with a 9 AM Tuesday start most people will need Monday night; check the room block covers it
+   and whether rule 3 (VP approval for extra nights) still reads right. Bag storage or late check-out would
    be worth asking the hotel about.
 
 ## Checking changes
