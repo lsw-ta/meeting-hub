@@ -60,11 +60,14 @@ light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the e
    "Schedule under construction" until then.
 2. (Closed: the Start Here video was dropped.)
 3. The Start Here registration table's location and hours ("When you arrive" says "coming soon").
-4. Sending the question form to talent@. GitHub Pages can't receive form posts, so this needs a form service
-   (for example Formspree, Web3Forms or FormSubmit); wire it into the form's submit handler, which today only
-   validates and shows a "review draft, nothing was sent" note.
-5. Launch: remove the yellow draft bar (`<details class="draft">` and the `has-draft` class on `<main>`) and the
-   draft note in the form handler once the form works. Update the draft bar's list as items close.
+4. Question form: wired to FormSubmit (no account, free). The submit handler posts JSON to
+   `https://formsubmit.co/ajax/talent@landscapeworkshop.com` (`FORM_URL` near the top of the script), with a
+   `_honey` spam trap. Waiting on activation: the first question sent from the live site makes FormSubmit email
+   talent@ an "Activate Form" link, which someone with that inbox clicks once (the first question is not
+   delivered until then). After activation FormSubmit's email offers a random alias; swapping it into `FORM_URL`
+   keeps the inbox address out of the endpoint. If sending fails, the form says to email talent@ directly.
+5. Launch: remove the yellow draft bar (`<details class="draft">` and the `has-draft` class on `<main>`) once the
+   form is activated (the form handler's draft note is already gone). Update the draft bar's list as items close.
 6. Custom address: the github.io one is free. A subdomain of the company domain (for example
    meeting.landscapeworkshop.com) is also free but needs LW IT to add a CNAME record pointing to
    `lsw-ta.github.io`, then set it under Settings > Pages. A separate domain costs roughly $10–20 a year.

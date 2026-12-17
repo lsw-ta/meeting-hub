@@ -471,7 +471,10 @@ html.js-develop [data-develop].is-developed img { filter: none; }
 .form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
 @media (max-width: 639px) { .form__row { grid-template-columns: minmax(0, 1fr); } }
 .form__status { font-size: var(--t-small); min-height: 1.5em; }
-.form__status.is-draft { padding: var(--s-4); background: var(--flag-ground); border: 1px dashed var(--flag-line); color: var(--flag); }
+.form__status.is-sent { padding: var(--s-4); background: #e6f3dd; border: 1px solid var(--leaf); color: #2c5a1c; }
+.form__status.is-error { padding: var(--s-4); background: #fbe9e7; border: 1px solid #e0a39c; color: #a3261b; }
+.form__status a { color: inherit; text-decoration: underline; }
+.form__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* the Birmingham page */
 .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
@@ -580,7 +583,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     <div class="wrap">
       <ol>
         <li>The conference schedule for Tuesday, February 23, and Wednesday, February 24, once it's set.</li>
-        <li>Connecting the question form to the talent team's inbox at launch.</li>
+        <li>Activating the question form: the first question sent triggers a one-time FormSubmit email to talent@ with an Activate button.</li>
         <li>The Start Here registration table's location and hours, under When you arrive.</li>
       </ol>
     </div>
@@ -809,7 +812,8 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
             <textarea id="q-text" name="question" required aria-describedby="q-text-err"></textarea>
             <p class="field__error" id="q-text-err" hidden>Write your question.</p></div>
           <div class="suggest" id="suggest" hidden aria-live="polite"><p>These answers might help</p><ul></ul></div>
-          <div class="btn-row"><button class="btn btn--primary" type="submit">Send your question</button></div>
+          <div class="form__trap" aria-hidden="true"><label for="q-honey">Leave this empty</label><input id="q-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit" id="q-send">Send your question</button></div>
           <p class="form__status" role="status" id="q-status"></p>
         </form>
       </div>
@@ -911,6 +915,8 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
 (function () {
   'use strict';
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var TALENT = 'talent@landscapeworkshop.com';
+  var FORM_URL = 'https://formsubmit.co/ajax/' + TALENT;
   var BOOK_URL = 'https://book.passkey.com/event/51360736/owner/16607/home';
   var ALL = ['exec', 'gm', 'install', 'newbdm', 'bdm'];
   var ROLE_NAMES = {
@@ -1166,10 +1172,34 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
       err.hidden = good;
       if (!good) { bad++; if (!first) first = f.el; }
     });
-    status.classList.remove('is-draft');
+    status.classList.remove('is-sent', 'is-error');
     if (bad) { status.textContent = bad === 1 ? 'One field needs a fix.' : bad + ' fields need a fix.'; first.focus(); return; }
-    status.classList.add('is-draft');
-    status.textContent = 'This is the review draft, so nothing was sent. On the live site your question goes to the talent team’s inbox with your name and LW email, and they reply there.';
+    if (document.getElementById('q-honey').value) return;
+    var send = document.getElementById('q-send');
+    var name = document.getElementById('q-name').value.trim();
+    var role = document.getElementById('q-role').value;
+    send.disabled = true; send.textContent = 'Sending…';
+    status.textContent = '';
+    fetch(FORM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: document.getElementById('q-email').value.trim(),
+        role: role || 'Not given',
+        question: qText.value.trim(),
+        _subject: 'Conference question from ' + name,
+        _template: 'table'
+      })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (res) {
+      if (String(res.success) !== 'true') throw new Error(res.message || 'not sent');
+      form.reset(); suggest.hidden = true;
+      status.classList.add('is-sent');
+      status.textContent = 'Thanks, your question was sent. The talent team will reply to your LW email.';
+    }).catch(function () {
+      status.classList.add('is-error');
+      status.innerHTML = 'Your question couldn’t be sent just now. Please try again, or email it to <a href="mailto:' + TALENT + '">' + TALENT + '</a>.';
+    }).then(function () { send.disabled = false; send.textContent = 'Send your question'; });
   });
 
   /* links that take you to the question form, from any tab */
