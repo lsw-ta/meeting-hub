@@ -62,9 +62,9 @@ light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the e
 3. The Start Here registration table's location and hours ("When you arrive" says "coming soon").
 4. Question form: switched to Formspree (Dec 2026) after FormSubmit stopped answering. The handler posts JSON to
    `https://formspree.io/f/<FORM_ID>`; set `FORM_ID` near the top of the script. While it's empty the form tells
-   people to email talent@ instead. `_gotcha` is Formspree's spam trap; `email` becomes the reply-to. Waiting on
-   the user to create the form in a free Formspree account (50 submissions a month), with talent@ as the
-   recipient (Formspree sends talent@ a one-time confirmation link). talent@ is an Outlook distribution list; it
+   people to email talent@ instead. `_gotcha` is Formspree's spam trap; `email` becomes the reply-to. The form is
+   `xzegvojw` in the user's free Formspree account (50 submissions a month), sending to talent@. A test
+   submission was accepted (Dec 2026); remove the draft bar once questions are confirmed arriving. talent@ is an Outlook distribution list; it
    does accept outside mail (checked).
 5. Launch: remove the yellow draft bar (`<details class="draft">` and the `has-draft` class on `<main>`) once the
    form is activated (the form handler's draft note is already gone). Update the draft bar's list as items close.
