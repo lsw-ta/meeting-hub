@@ -43,6 +43,9 @@ light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the e
   GMs, Install, all BDMs) runs Tue 9 AM–5 PM and Wed 9 AM–12 PM, and leaves Wed after 12. Breakfast 8–9 AM Tue and
   Wed; lunch 12–1 PM Tue; to-go lunches for everyone at 12 PM Wed. New BDMs (started after 10/5) stay: Wednesday
   afternoon TBD, Thu 8–5, Fri 8 AM–6:30 PM, breakfast and lunch Thu and Fri (no times given).
+- Roles, in this order everywhere they're listed: VPs / DOOs / Execs, General Managers, Sales Directors, Install,
+  BDMs, New BDMs. Sales Directors (added Dec 2026): Tue Feb 23 (start time not known yet, shown as "coming soon")
+  to Wed Feb 24 at 4 PM; they share the Tuesday and Wednesday-morning items, then Wednesday 12–4 is TBD.
 - Evening event: Topgolf, Tuesday 6–8 PM, everyone, dinner included. Paramount and Monday Night Brewing were
   dropped with Monday.
 - Hotel: check-in 4 PM, check-out 11 AM. Parking in the hotel's deck, cost covered by LW. The Passkey booking
@@ -63,8 +66,8 @@ light green `#9fd27f` for buttons on navy; page background `#f5fbf0`. Keep the e
 4. Question form: switched to Formspree (Dec 2026) after FormSubmit stopped answering. The handler posts JSON to
    `https://formspree.io/f/<FORM_ID>`; set `FORM_ID` near the top of the script. While it's empty the form tells
    people to email talent@ instead. `_gotcha` is Formspree's spam trap; `email` becomes the reply-to. The form is
-   `xzegvojw` in the user's free Formspree account (50 submissions a month), sending to talent@. A test
-   submission was accepted (Dec 2026); remove the draft bar once questions are confirmed arriving. talent@ is an Outlook distribution list; it
+   `xzegvojw` in the user's free Formspree account (50 submissions a month), sending to talent@. Working: a test
+   question reached talent@ (Dec 2026). Done apart from removing the draft bar at launch. talent@ is an Outlook distribution list; it
    does accept outside mail (checked).
 5. Launch: remove the yellow draft bar (`<details class="draft">` and the `has-draft` class on `<main>`) once the
    form is activated (the form handler's draft note is already gone). Update the draft bar's list as items close.

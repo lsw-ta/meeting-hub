@@ -370,7 +370,7 @@ html.js-develop [data-develop].is-developed img { filter: none; }
 .roles thead th { background: var(--band); color: var(--band-ink); font: 700 13px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
 .roles tbody tr + tr td, .roles tbody tr + tr th { border-top: 1px solid var(--line); }
 .roles tbody th { font-weight: 600; color: var(--heading); }
-.roles tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.roles tbody th small, .roles td small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
 .roles td { font-variant-numeric: tabular-nums; }
 .roles td.roles__go { text-align: right; white-space: nowrap; }
 .roles .early-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; background: var(--g-alt); color: var(--heading); font-size: var(--t-label); font-weight: 600; }
@@ -579,11 +579,10 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
 
 <main id="top" class="has-draft">
   <details class="draft">
-    <summary class="wrap">Draft for review: 3 items left before launch</summary>
+    <summary class="wrap">Draft for review: 2 items left before launch</summary>
     <div class="wrap">
       <ol>
         <li>The conference schedule for Tuesday, February 23, and Wednesday, February 24, once it's set.</li>
-        <li>Connecting the question form to Formspree (form ID set; confirm questions arrive in talent@).</li>
         <li>The Start Here registration table's location and hours, under When you arrive.</li>
       </ol>
     </div>
@@ -697,9 +696,10 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
               <option value="">Choose your role</option>
               <option value="exec">VPs / DOOs / Execs</option>
               <option value="gm">General Managers</option>
+              <option value="sd">Sales Directors</option>
               <option value="install">Install</option>
-              <option value="newbdm">New Business Development Managers (started after 10/5)</option>
               <option value="bdm">Business Development Managers</option>
+              <option value="newbdm">New Business Development Managers (started after 10/5)</option>
             </select>
           </div>
           <p class="muted">You'll see your start and end times, the meals offered for your group and the booking link.</p>
@@ -805,8 +805,8 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
           <div class="field"><label for="q-role">Your role</label>
             <select id="q-role" name="role">
               <option value="">Choose your role</option>
-              <option>VPs / DOOs / Execs</option><option>General Managers</option><option>Install</option>
-              <option>New Business Development Managers</option><option>Business Development Managers</option>
+              <option>VPs / DOOs / Execs</option><option>General Managers</option><option>Sales Directors</option><option>Install</option>
+              <option>Business Development Managers</option><option>New Business Development Managers</option>
             </select></div>
           <div class="field"><label for="q-text">Your question</label>
             <textarea id="q-text" name="question" required aria-describedby="q-text-err"></textarea>
@@ -919,10 +919,10 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
   /* Formspree form ID, the part after /f/ in the form's endpoint. Empty = the form asks people to email talent@ */
   var FORM_ID = 'xzegvojw';
   var BOOK_URL = 'https://book.passkey.com/event/51360736/owner/16607/home';
-  var ALL = ['exec', 'gm', 'install', 'newbdm', 'bdm'];
+  var ALL = ['exec', 'gm', 'sd', 'install', 'bdm', 'newbdm'];
   var ROLE_NAMES = {
     exec: 'VPs / DOOs / Execs', gm: 'General Managers', install: 'Install',
-    newbdm: 'New Business Development Managers', bdm: 'Business Development Managers'
+    sd: 'Sales Directors', bdm: 'Business Development Managers', newbdm: 'New Business Development Managers'
   };
   var DAYS = [
     { id: 'tue', short: 'Tue', date: 'Feb 23', long: 'Tuesday, Feb 23' },
@@ -938,7 +938,9 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     { d: 'wed', t: '8:00 AM', e: '9:00 AM', what: 'Breakfast', kind: 'meal', who: ALL, label: 'Everyone' },
     { d: 'wed', t: '9:00 AM', e: '12:00 PM', what: 'Conference sessions', kind: 'session', who: ALL, label: 'Everyone' },
     { d: 'wed', t: '12:00 PM', what: 'To-go lunch', kind: 'meal', who: ALL, label: 'Everyone' },
-    { d: 'wed', t: '12:00 PM', what: 'Meeting ends', kind: 'end', who: ['exec', 'gm', 'install', 'bdm'], label: 'Everyone except New BDMs' },
+    { d: 'wed', t: '12:00 PM', what: 'Meeting ends', kind: 'end', who: ['exec', 'gm', 'install', 'bdm'], label: 'Everyone except Sales Directors and New BDMs' },
+    { d: 'wed', t: '12:00 PM', e: '4:00 PM', what: 'Afternoon sessions', kind: 'session', who: ['sd'], label: 'TBD' },
+    { d: 'wed', t: '4:00 PM', what: 'Meeting ends', kind: 'end', who: ['sd'], label: 'Sales Directors' },
     { d: 'wed', t: '12:00 PM', what: 'Afternoon sessions', kind: 'session', who: ['newbdm'], label: 'TBD' },
     { d: 'thu', t: '', what: 'Breakfast', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
     { d: 'thu', t: '8:00 AM', e: '5:00 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'Full day' },
@@ -952,6 +954,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     gm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
     bdm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
     newbdm: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Fri, Feb 26 at 6:30 PM' },
+    sd: { start: 'Tue, Feb 23', note: 'Start time coming soon', end: 'Wed, Feb 24 at 4:00 PM' },
     install: { start: 'Tue, Feb 23 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM' }
   };
   var EVENTS = [
@@ -1096,7 +1099,7 @@ dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
     var sp = SPANS[r];
     return '<tr><th scope="row">' + esc(ROLE_NAMES[r]) + (r === 'newbdm' ? '<small>Started after 10/5</small>' : '') +
       (sp.early ? '<br><span class="early-tag">Early start: consider arriving Sunday, Feb 21</span>' : '') + '</th>' +
-      '<td data-label="Starts">' + sp.start + '</td><td data-label="Ends">' + sp.end + '</td></tr>';
+      '<td data-label="Starts">' + sp.start + (sp.note ? '<small>' + sp.note + '</small>' : '') + '</td><td data-label="Ends">' + sp.end + '</td></tr>';
   }).join('');
   roleSel.addEventListener('change', function () {
     state.role = roleSel.value;
