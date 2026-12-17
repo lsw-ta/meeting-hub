@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>All-Company Meeting Hub</title>
+<meta name="description" content="Dates by role, hotel booking, agenda, evening events and questions for the Landscape Workshop All Company Meeting 2027 in Birmingham.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a325d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Landscape Workshop All Company Meeting 2027">
+<meta property="og:description" content="Your dates by role, hotel booking, evening events and answers to common questions. February 22–26, 2027, Sheraton Birmingham.">
+<meta property="og:image" content="https://lsw-ta.github.io/lw-meeting-hub/img/bham-skyline.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Volkhov:wght@400;700&display=swap">
+<style>
+/* Layout: the LW brand on a place page. Navy bars (nav, home banner, footer) carry the green-and-white logo; tabs are open
+   sections on LW's pale green ground, navy Volkhov headings, square photographs of LW's own work, 2px block buttons. */
+:root {
+  --g-main: #f5fbf0;      /* LW's pale green ground */
+  --g-alt: #e6efe0;       /* the alternate ground, a step greener */
+  --surface: #ffffff;
+  --ink: #1a202c;         /* LW body ink */
+  --heading: #1a325d;     /* LW navy for headings */
+  --muted: #4a5568;       /* 7:1 on the ground */
+  --line: rgba(26, 50, 93, .16);
+  --action: #467f30;      /* LW green darkened until white reads at 4.8:1 */
+  --action-hover: #3c6f29;
+  --action-ink: #ffffff;
+  --leaf: #609f43;        /* the logo green */
+  --spring: #9fd27f;      /* light green for buttons and marks on navy, 7:1 */
+  --spring-hover: #b4de98;
+  --band: #1a325d;        /* LW navy: the nav, the home banner, role and event headers */
+  --band-deep: #12233f;   /* the footer */
+  --band-ink: #ffffff;
+  --band-muted: #c9d3e6;
+  --flag: #7a4f00;        /* draft review only */
+  --flag-ground: #fbf0d9;
+  --flag-line: #d9a64c;
+
+  --font-display: "Volkhov", "Rockwell", Georgia, serif;
+  --font-text: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --t-h1: clamp(34px, 2.4vw + 20px, 58px);
+  --t-h2: clamp(24px, .762vw + 21px, 32px);
+  --t-h3: 20px;
+  --t-lead: clamp(17px, .3vw + 16px, 20px);
+  --t-body: 16px;
+  --t-small: 14px;
+  --t-label: 13px;
+  --t-moment: clamp(34px, 4.6vw + 12px, 80px);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --nav: 64px;
+  --gut: 80px;
+  --padt: 96px;
+  --padb: 72px;
+  --r-sm: 2px;
+  --btn-h: 48px;
+  --bar: 0px;
+  --draft-h: 0px;
+  color-scheme: light;
+}
+@media (max-width: 1023px) { :root { --gut: 48px; } }
+@media (max-width: 639px) { :root { --nav: 56px; --gut: 16px; --padt: 64px; --padb: 48px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--nav) + env(safe-area-inset-top, 0px)); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--g-main); color: var(--ink);
+  font: 400 var(--t-body)/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--band); }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.005em; line-height: 1.15; margin: 0; text-wrap: balance; color: var(--heading); }
+.eyebrow { font: 700 13px/1.4 var(--font-display); letter-spacing: .18em; text-transform: uppercase; color: var(--leaf); }
+h1 { font-size: var(--t-h1); }
+h2 { font-size: var(--t-h2); line-height: 1.2; }
+h3 { font-size: var(--t-h3); line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.lead { font-size: var(--t-lead); line-height: 1.55; }
+.label { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.measure { max-width: 62ch; }
+.num { font-variant-numeric: tabular-nums; }
+strong { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+
+.wrap {
+  width: 100%; max-width: 1440px; margin: 0 auto;
+  padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+}
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
+.grid > * { min-width: 0; }
+.span-3 { grid-column-end: span 3; } .span-4 { grid-column-end: span 4; } .span-5 { grid-column-end: span 5; }
+.span-6 { grid-column-end: span 6; } .span-7 { grid-column-end: span 7; } .span-8 { grid-column-end: span 8; } .span-12 { grid-column: 1 / -1; }
+.start-6 { grid-column-start: 6; } .start-7 { grid-column-start: 7; } .start-8 { grid-column-start: 8; } .start-9 { grid-column-start: 9; }
+@media (max-width: 1023px) {
+  .grid > .span-3, .grid > .span-4 { grid-column-start: auto; grid-column-end: span 6; }
+  .grid > .span-5, .grid > .span-6, .grid > .span-7, .grid > .span-8 { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) { .grid { gap: var(--s-4); } .grid > * { grid-column: 1 / -1 !important; } }
+.stack-2 > * + * { margin-top: var(--s-2); }
+.stack-3 > * + * { margin-top: var(--s-3); }
+.stack-4 > * + * { margin-top: var(--s-4); }
+.stack-5 > * + * { margin-top: var(--s-5); }
+
+/* links and buttons: one link look, one button pair, block buttons at 48px */
+a { color: inherit; }
+.link {
+  color: var(--action); font-weight: 500; text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size .25s ease; padding-bottom: 1px;
+}
+.link:hover { background-size: 100% 1px; }
+.link .m-arrow { display: inline-block; width: 12px; height: 12px; margin-left: 6px; transition: transform .2s ease; vertical-align: -1px; }
+.link:hover .m-arrow { transform: translateX(3px); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: 0 24px; border-radius: var(--r-sm);
+  font: 500 16px/1 var(--font-text); text-decoration: none; cursor: pointer;
+  border: 1px solid transparent; transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.985); }
+.btn--primary { background: var(--action); color: var(--action-ink); }
+.btn--primary:hover { background: var(--action-hover); }
+.btn--secondary { background: transparent; color: var(--ink); border-color: rgba(28, 34, 27, .55); }
+.btn--secondary:hover { border-color: var(--ink); background: rgba(28, 34, 27, .04); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+.btn .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.btn:hover .m-arrow { transform: translateX(3px); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+@media (max-width: 639px) { .btn-row .btn { width: 100%; } }
+
+/* nav: fixed, opaque, one hairline, the main action as the one button */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--band); color: var(--band-ink); border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.nav__bar { height: var(--nav); display: flex; align-items: center; gap: var(--s-6); }
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--surface); color: var(--ink); padding: 10px 14px; border-radius: var(--r-sm); z-index: 40; }
+.skip-link:focus { left: max(var(--gut), env(safe-area-inset-left, 0px)); }
+.nav__logo { display: block; flex: none; }
+.nav__logo img { height: 30px; width: auto; }
+.nav__links { display: flex; gap: var(--s-5); margin-left: auto; }
+.nav__link {
+  position: relative; display: inline-flex; align-items: center; height: var(--nav);
+  font: 500 15px/1 var(--font-text); color: var(--band-ink); text-decoration: none; white-space: nowrap;
+}
+.nav__link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 14px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+}
+.nav__link:hover::after { transform: scaleX(1); }
+.nav__link[aria-current="page"]::after { height: 2px; transform: scaleX(1); background: var(--spring); }
+.nav .btn--primary, .sheet .btn--primary, .hero .btn--primary, .closing__cta .btn--primary { background: var(--spring); color: var(--band); }
+.nav .btn--primary:hover, .sheet .btn--primary:hover, .hero .btn--primary:hover, .closing__cta .btn--primary:hover { background: var(--spring-hover); }
+.nav .btn--primary { min-height: 40px; }
+.nav__toggle {
+  display: none; margin-left: auto; width: 44px; height: 44px; align-items: center; justify-content: center;
+  background: transparent; color: var(--band-ink); border: 1px solid rgba(244, 245, 240, .4); border-radius: var(--r-sm); cursor: pointer;
+}
+.sheet { display: none; }
+@media (max-width: 1023px) {
+  .nav__links, .nav__actions { display: none; }
+  .nav__toggle { display: inline-flex; }
+  .nav__logo img { height: 24px; }
+  .sheet {
+    position: fixed; inset: calc(var(--nav) + env(safe-area-inset-top, 0px)) 0 0; z-index: 19; background: var(--band);
+    padding-bottom: env(safe-area-inset-bottom, 0px); overflow-y: auto;
+  }
+  .sheet.is-open { display: block; }
+  .sheet a.sheet__row {
+    display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid rgba(244, 245, 240, .12);
+    color: var(--band-ink); text-decoration: none; font: 500 18px/1.2 var(--font-text);
+  }
+  .sheet a.sheet__row[aria-current="page"] { color: #ffffff; box-shadow: inset 3px 0 0 var(--spring); padding-left: 12px; }
+  .sheet .btn { width: 100%; margin-top: var(--s-5); }
+}
+
+/* draft notes: one line under the bar, for review only */
+.has-draft { --draft-h: 42px; }
+.draft { background: var(--flag-ground); color: var(--flag); border-bottom: 1px solid var(--flag-line); font-size: var(--t-small); }
+.draft summary { cursor: pointer; padding-block: 10px; min-height: 41px; line-height: 21px; font-weight: 500; list-style: none; display: flex; gap: 8px; align-items: center; }
+.draft summary::-webkit-details-marker { display: none; }
+.draft summary::after { content: "Show"; margin-left: auto; text-decoration: underline; text-underline-offset: 3px; }
+.draft[open] summary::after { content: "Hide"; }
+.draft ol { margin: 0; padding-block: 0 12px; padding-inline-start: 20px; columns: 2 320px; column-gap: 40px; }
+.draft li { break-inside: avoid; padding: 2px 0; }
+.tbd {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px dashed var(--flag-line);
+  background: var(--flag-ground); color: var(--flag); font-size: var(--t-label); font-weight: 500; border-radius: var(--r-sm); line-height: 1.5;
+}
+
+/* views */
+main { padding-top: calc(var(--nav) + env(safe-area-inset-top, 0px)); }
+.view[hidden] { display: none !important; }
+.section { padding-block: var(--padt) var(--padb); }
+.section + .section { padding-top: 0; }
+.section--alt { background: var(--g-alt); }
+.section--alt + .section, .section + .section--alt { padding-top: var(--padt); }
+.section--surface { background: var(--surface); }
+.section.section--surface, .section--surface + .section { padding-top: var(--padt); }
+.section-head { margin-bottom: var(--s-7); }
+.section-head > * + * { margin-top: var(--s-3); }
+.section-head--split { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-5); flex-wrap: wrap; margin-bottom: var(--s-7); }
+.page-head { padding-block: var(--s-8) var(--s-7); }
+.page-head > .wrap > * + * { margin-top: var(--s-4); }
+@media (max-width: 639px) { .section-head, .section-head--split { margin-bottom: var(--s-6); } .page-head { padding-block: var(--s-7) var(--s-6); } }
+
+/* hero: the navy banner, the words on the left, LW's own work on the right, nothing on the photograph */
+.hero { --hills: max(76px, 10vw); position: relative; overflow: hidden; isolation: isolate; background: var(--band); color: var(--band-ink); height: calc(100svh - var(--nav) - var(--draft-h) - env(safe-area-inset-top, 0px)); min-height: 600px; }
+.hero > .wrap { position: relative; z-index: 1; height: 100%; padding-block: var(--s-7); }
+.hero .grid { height: 100%; align-items: stretch; }
+.hero__copy { display: flex; flex-direction: column; justify-content: center; gap: var(--s-5); padding-right: var(--s-6); padding-bottom: calc(var(--hills) * .55); }
+.hero__copy h1 { color: var(--band-ink); }
+.hero__copy .eyebrow { color: var(--spring); }
+.hero__copy .lead { color: var(--band-muted); max-width: 38ch; }
+.hero__sub { font: 700 clamp(22px, 1vw + 16px, 30px)/1.2 var(--font-display); color: var(--spring); margin-top: calc(-1 * var(--s-3)); }
+.hero__photo { position: relative; overflow: hidden; background: var(--band-deep); min-height: 220px; }
+.hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; scale: 1.12; animation: hero-settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+@media (max-width: 1023px) {
+  .hero { height: auto; min-height: calc(100svh - var(--nav) - var(--draft-h) - env(safe-area-inset-top, 0px)); }
+  .hero > .wrap { padding-block: var(--s-6) calc(var(--hills) + var(--s-4)); }
+  .hero .grid { display: flex; flex-direction: column; gap: var(--s-6); }
+  .hero__photo { order: -1; flex: 1 1 auto; min-height: 36svh; }
+  .hero__copy { padding-right: 0; padding-bottom: 0; flex: none; }
+}
+@media (max-width: 639px) { .hero > .wrap { padding-block: var(--s-4) calc(var(--hills) + var(--s-3)); } .hero .grid { gap: var(--s-5); } .hero__copy { gap: var(--s-4); } }
+
+/* the hero's one entrance on load */
+html.m-enter .hero__copy [data-rise] { opacity: 0; transform: translateY(14px); }
+html.m-enter.m-enter-done .hero__copy [data-rise] { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 90ms); }
+
+/* the landscape at the foot of the banner: a tree line and two hills in LW greens over the photo, rising in on load;
+   on scroll the far layers sink slower than the near ones, so the banner reads as depth */
+.hero__hills { position: absolute; left: 0; right: 0; bottom: -1px; height: var(--hills); z-index: 2; pointer-events: none; overflow: hidden; }
+.hero__hills svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hill-rise 1.3s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+.hero__hills path { fill: currentColor; }
+@keyframes hill-rise { from { transform: translateY(45%); } to { transform: none; } }
+@keyframes hero-settle { from { scale: 1.26; } to { scale: 1.12; } }
+
+/* steps: the order is the content */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.steps li:first-child { padding-top: 0; }
+.steps { position: relative; }
+.steps li::before {
+  content: counter(step); position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--action); background: var(--g-main); color: var(--action); font: 700 20px/1 var(--font-display);
+  transition: background-color .4s ease, color .4s ease, transform .4s cubic-bezier(.2,.7,.2,1);
+}
+.steps li.is-reached::before { background: var(--action); color: var(--action-ink); transform: scale(1.08); }
+/* the path between the step numbers, filling in as you scroll past each one */
+.steps::before, .steps::after { content: ""; position: absolute; left: 21px; width: 2px; top: var(--rail-top, 22px); height: var(--rail-h, 0px); }
+.steps::before { background: var(--line); }
+.steps::after { background: var(--action); transform-origin: 50% 0; transform: scaleY(var(--p, 0)); }
+.steps h3 { margin-bottom: var(--s-2); }
+
+/* frames: square photographs, a linked one zooms inside its frame */
+.frame { position: relative; overflow: hidden; background: var(--g-alt); margin: 0; }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter 1.6s ease; }
+a.frame:hover img, a:hover > .frame img { transform: scale(1.03); }
+.frame--video { aspect-ratio: 16 / 9; }
+.video-placeholder {
+  aspect-ratio: 16 / 9; background: var(--g-alt); border: 1px solid var(--line);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-1); text-align: center; padding: var(--s-5);
+}
+.video-placeholder__play { width: 64px; height: 64px; border-radius: 50%; background: var(--band); color: var(--band-ink); display: grid; place-items: center; margin-bottom: var(--s-3); }
+.video-placeholder__play svg { width: 22px; height: 22px; margin-left: 3px; }
+.video-placeholder__title { font: 700 22px/1.2 var(--font-display); color: var(--heading); }
+
+/* start here: steps and video on the left, the bulletin board beside them, pinned in view while the section scrolls */
+.start-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "head board" "steps board"; column-gap: var(--s-8); }
+.start-head { grid-area: head; }
+.start-steps { grid-area: steps; }
+@media (max-width: 1023px) {
+  .start-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "steps" "board"; }
+}
+
+/* announcements: a cork board in an LW navy frame, each update a pinned note, newest first */
+.board {
+  grid-area: board; align-self: start; position: sticky; top: calc(var(--nav) + env(safe-area-inset-top, 0px) + var(--s-5));
+  background-color: #c49a63;
+  background-image: radial-gradient(rgba(70, 42, 12, .22) 1px, transparent 1.6px), radial-gradient(rgba(255, 240, 215, .22) 1px, transparent 1.6px);
+  background-size: 9px 9px, 13px 13px; background-position: 0 0, 4px 6px;
+  border: 12px solid var(--band); padding: var(--s-5) var(--s-5) var(--s-6);
+  box-shadow: inset 0 2px 12px rgba(40, 22, 4, .35), 0 14px 30px rgba(26, 50, 93, .22);
+}
+.board__head { display: inline-block; background: var(--surface); padding: 10px 18px 12px; box-shadow: 0 4px 10px rgba(40, 22, 4, .25); transform: rotate(-1.5deg); }
+.board__head h2 { font-size: 26px; }
+.board__head p { font-size: var(--t-small); color: var(--muted); }
+.notes { list-style: none; margin: var(--s-6) 0 0; padding: 0; display: grid; gap: var(--s-6); }
+.note {
+  position: relative; background: #fff3a1; color: var(--ink); padding: 28px 22px 22px;
+  box-shadow: 0 1px 1px rgba(40, 22, 4, .12), 0 10px 18px rgba(40, 22, 4, .28);
+  transform: rotate(-1.2deg); transition: transform .2s ease, box-shadow .2s ease;
+}
+.note:nth-child(3n+2) { background: #dff2cf; transform: rotate(1deg); }
+.note:nth-child(3n) { background: #dce8f8; transform: rotate(-.5deg); }
+.note:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 1px 1px rgba(40, 22, 4, .12), 0 14px 24px rgba(40, 22, 4, .3); }
+.note::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b4de98 0 18%, #609f43 45%, #2f5c20 100%); box-shadow: 0 3px 4px rgba(0, 0, 0, .35);
+}
+.note h3 { font-size: 20px; margin-bottom: var(--s-2); }
+.note p { font-size: 15px; line-height: 1.55; }
+.note p + p { margin-top: var(--s-3); }
+.note .link { color: var(--heading); background: none; text-decoration: underline; text-underline-offset: 3px; }
+.note__meta { display: flex; gap: var(--s-2); align-items: center; font-size: var(--t-label); font-weight: 600; color: var(--muted); margin-bottom: var(--s-2); }
+.note__new { background: var(--band); color: var(--band-ink); padding: 2px 8px; }
+.note--empty { background: #fffdf2; color: var(--muted); }
+@media (min-width: 1024px) {
+  .notes { max-height: calc(100svh - var(--nav) - 220px); overflow-y: auto; overflow-x: hidden; padding: 14px 10px 18px; margin-inline: -10px; margin-bottom: -18px; }
+}
+@media (max-width: 1023px) { .board { position: static; margin-top: var(--s-7); } }
+@media (max-width: 639px) { .board { border-width: 8px; padding: var(--s-4) var(--s-4) var(--s-5); } .note { padding: 26px 18px 18px; } }
+.frame--video .video-slot {
+  position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+  background: var(--band); color: var(--band-ink); padding: 12px 16px; font-size: var(--t-small); font-weight: 500;
+}
+.frame--video .video-slot svg { width: 14px; height: 14px; }
+html.js-develop [data-develop] img { filter: grayscale(.9) contrast(.92) brightness(1.04); }
+html.js-develop [data-develop].is-developed img { filter: none; }
+
+/* the type moment: the hotel's street set large */
+.type-moment { font: 700 var(--t-moment)/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--heading); margin-bottom: var(--s-7); text-wrap: balance; }
+.type-moment a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat; transition: background-size .35s ease; }
+.type-moment a:hover { background-size: 100% 3px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.facts--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; }
+.facts > div { border-top: 1px solid var(--line); padding-top: var(--s-4); }
+.facts dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); margin-bottom: var(--s-2); }
+.facts dd { margin: 0; font-size: 18px; line-height: 1.5; }
+.facts dd + dd { margin-top: var(--s-2); }
+@media (max-width: 899px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+.facts dd.countdown { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: var(--s-3); }
+.countdown__n { font: 700 clamp(44px, 2.4vw + 28px, 64px)/1 var(--font-display); color: var(--action); font-variant-numeric: tabular-nums; min-width: 2ch; }
+.countdown__label { color: var(--muted); font-size: 16px; }
+
+/* rows: ruled lists for rules, meals and restaurants */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-5); padding-block: 14px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.rows__name { font-weight: 500; }
+.rows__value { color: var(--muted); text-align: right; }
+.rows > li > p { grid-column: 1 / -1; color: var(--muted); }
+@media (max-width: 639px) { .rows > li { grid-template-columns: minmax(0, 1fr); } .rows__value { text-align: left; } }
+
+.rules { list-style: none; counter-reset: rule; margin: 0; padding: 0; }
+.rules li { counter-increment: rule; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s-3); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.rules li::before { content: counter(rule); font: 600 18px/1.45 var(--font-display); color: var(--action); }
+
+/* role picker and the dates it returns */
+.field { display: grid; gap: var(--s-2); align-content: start; }
+.field label { font-size: var(--t-small); font-weight: 500; }
+.field input, .field select, .field textarea {
+  font: 400 16px/1.4 var(--font-text); color: var(--ink); background: var(--surface);
+  border: 1px solid rgba(28, 34, 27, .35); border-radius: var(--r-sm); min-height: 48px; padding: 12px 14px; width: 100%;
+}
+.field textarea { min-height: 140px; resize: vertical; }
+.field select { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%231c221b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: var(--ink); }
+.field [aria-invalid="true"] { border-color: #a3261b; }
+.field__error { color: #a3261b; font-size: var(--t-small); }
+.field__hint { color: var(--muted); font-size: var(--t-small); }
+
+.dates { --pad: var(--s-6); background: var(--surface); border: 1px solid var(--line); padding: var(--pad); }
+.dates__head { background: var(--band); margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--s-5); padding: 18px var(--pad); }
+.dates__head h3 { color: var(--band-ink); }
+
+/* start and end times by role, on the home page */
+.roles { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); }
+.roles th, .roles td { text-align: left; padding: 16px 20px; vertical-align: top; }
+.roles thead th { background: var(--band); color: var(--band-ink); font: 700 13px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; }
+.roles tbody tr + tr td, .roles tbody tr + tr th { border-top: 1px solid var(--line); }
+.roles tbody th { font-weight: 600; color: var(--heading); }
+.roles tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); margin-top: 2px; }
+.roles td { font-variant-numeric: tabular-nums; }
+.roles td.roles__go { text-align: right; white-space: nowrap; }
+.roles .early-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; background: var(--g-alt); color: var(--heading); font-size: var(--t-label); font-weight: 600; }
+@media (max-width: 767px) {
+  .roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .roles, .roles tbody, .roles tr, .roles th, .roles td { display: block; width: 100%; }
+  .roles tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; padding: 16px; }
+  .roles tbody tr + tr { border-top: 1px solid var(--line); }
+  .roles tbody tr + tr td, .roles tbody tr + tr th { border-top: 0; }
+  .roles th, .roles td { padding: 0; }
+  .roles tbody th { grid-column: 1 / -1; margin-bottom: 6px; }
+  .roles td[data-label]::before { content: attr(data-label); display: block; font-size: var(--t-label); font-weight: 600; color: var(--muted); }
+  .roles td.roles__go { grid-column: 1 / -1; text-align: left; margin-top: 8px; }
+}
+.dates__empty { color: var(--muted); }
+.dates__span { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); padding-bottom: var(--s-5); border-bottom: 1px solid var(--line); }
+.dates__span dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.dates__span dd { margin: 4px 0 0; font: 500 22px/1.25 var(--font-display); }
+.dates__span dd small { display: block; font: 400 var(--t-small)/1.5 var(--font-text); color: var(--muted); margin-top: 4px; }
+.day-list { list-style: none; margin: 0; padding: 0; }
+.day-list > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-4); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.day-list__day { font-weight: 600; }
+.day-list__day span { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+.day-list__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.day-list__items li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--s-3); }
+.day-list__items .t { color: var(--muted); font-variant-numeric: tabular-nums; }
+.kind-meal { color: var(--muted); }
+.dates__book { margin-top: var(--s-5); display: grid; gap: var(--s-3); }
+.early { margin-top: var(--s-5); padding: var(--s-4); background: var(--g-alt); }
+@media (max-width: 639px) {
+  .dates { --pad: var(--s-4); padding: var(--s-5) var(--pad) var(--pad); }
+  .dates__head { margin-top: calc(-1 * var(--s-5)); }
+  .dates__span { grid-template-columns: minmax(0, 1fr); }
+  .day-list > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .day-list__items li { grid-template-columns: 112px minmax(0, 1fr); }
+}
+
+/* agenda: under construction until the breakout schedule is set */
+.notice { display: flex; gap: var(--s-4); align-items: flex-start; padding: var(--s-6); background: var(--g-alt); }
+.notice svg { flex: none; width: 24px; height: 24px; margin-top: 2px; color: var(--action); }
+.notice .lead { font-size: var(--t-lead); }
+@media (max-width: 639px) { .notice { padding: var(--s-5) var(--s-4); } }
+
+/* evening events: open tiles, one height a row */
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.tile { --pad: var(--s-6); background: var(--surface); border: 1px solid var(--line); padding: var(--pad); display: flex; flex-direction: column; gap: var(--s-4); }
+.tile__when { display: flex; justify-content: space-between; gap: var(--s-3); font-size: var(--t-small); font-weight: 600; color: var(--band-ink); background: var(--band); margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--s-2); padding: 12px var(--pad); }
+.tile h3 { font-size: 28px; }
+.tile dl { margin: 0; display: grid; gap: var(--s-3); }
+.tile dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.tile dd { margin: 2px 0 0; }
+.tile .link { margin-top: auto; align-self: flex-start; }
+.tile__links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.tile__links .link { margin-top: 0; }
+.wide-photo { aspect-ratio: 21 / 8; margin-bottom: var(--s-7); }
+@media (max-width: 1023px) { .tiles { grid-template-columns: minmax(0, 1fr); } .wide-photo { aspect-ratio: 16 / 9; } }
+@media (max-width: 639px) { .tile { --pad: var(--s-4); } .wide-photo { aspect-ratio: 4 / 3; margin-bottom: var(--s-6); } }
+
+/* FAQ: every answer open */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-7); }
+.faq__item { padding-block: var(--s-5); border-top: 1px solid var(--line); }
+.faq__item h3 { font-size: 20px; margin-bottom: var(--s-2); }
+.faq__item p { max-width: 62ch; }
+.faq__item p + p { margin-top: var(--s-2); }
+@media (max-width: 899px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+
+/* the home page's question cards: three answers on index cards, a second card tucked behind each */
+.qcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); isolation: isolate; padding: 0 8px 8px 0; }
+.qcard { position: relative; background: var(--surface); border: 1px solid var(--line); padding: var(--s-6) var(--s-5); }
+.qcard::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: #d3e8c2; border: 1px solid var(--line); transform: translate(8px, 8px); }
+.qcard h3 { font-size: 20px; margin-bottom: var(--s-3); }
+.qcard p { color: var(--muted); }
+.qcard p + p { margin-top: var(--s-2); }
+@media (max-width: 899px) { .qcards { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); } }
+
+/* when you arrive: three stops at the hotel, each with its own mark in the navy-and-green of the step badges */
+.arrive-h { margin: var(--s-8) 0 var(--s-5); }
+.arrive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.arrive__item { background: var(--surface); border: 1px solid var(--line); padding: var(--s-5); display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--s-4); align-items: start; }
+.arrive__icon { width: 52px; height: 52px; display: grid; place-items: center; background: var(--band); color: var(--spring); border-radius: 50%; }
+.arrive__icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.arrive__item h3 { font-size: 19px; margin-bottom: var(--s-1); }
+.arrive__item p { color: var(--muted); font-size: 15px; }
+.arrive__item p strong { color: var(--ink); }
+.arrive__item p + p { margin-top: var(--s-2); }
+@media (max-width: 1023px) { .arrive { grid-template-columns: minmax(0, 1fr); } }
+.hotel-rows { margin-top: var(--s-2); }
+
+/* questions */
+.suggest { border: 1px solid var(--line); background: var(--surface); padding: var(--s-4) var(--s-5); }
+.suggest[hidden] { display: none; }
+.suggest > p { font-size: var(--t-small); font-weight: 500; margin-bottom: var(--s-2); }
+.suggest ul { list-style: none; margin: 0; padding: 0; }
+.suggest li + li { border-top: 1px solid var(--line); }
+.suggest details summary { cursor: pointer; padding-block: 8px; font-weight: 500; }
+.suggest details p { padding-bottom: 10px; color: var(--muted); }
+.form { display: grid; gap: var(--s-5); }
+.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+@media (max-width: 639px) { .form__row { grid-template-columns: minmax(0, 1fr); } }
+.form__status { font-size: var(--t-small); min-height: 1.5em; }
+.form__status.is-draft { padding: var(--s-4); background: var(--flag-ground); border: 1px dashed var(--flag-line); color: var(--flag); }
+
+/* the Birmingham page */
+.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); align-items: start; }
+.split > .split__text { grid-column: span 6; }
+.split > .split__photo { grid-column: 8 / -1; aspect-ratio: 4 / 5; }
+@media (max-width: 899px) { .split > .split__text, .split > .split__photo { grid-column: 1 / -1; } .split > .split__photo { aspect-ratio: 4 / 3; } }
+.place-block + .place-block { margin-top: var(--s-7); }
+.place-block h3 { margin-bottom: var(--s-3); }
+address { font-style: normal; }
+
+/* the close and the footer: the one brand band */
+.closing { background: var(--band-deep); color: var(--band-ink); padding-block: var(--s-9) var(--s-6); }
+.closing h2 { color: var(--band-ink); }
+.closing .muted, .closing .label { color: var(--band-muted); }
+.closing__cta { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-6); flex-wrap: wrap; padding-bottom: var(--s-8); border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.closing__cta > div > * + * { margin-top: var(--s-3); }
+.closing__links { padding-top: var(--s-7); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5); }
+.closing__brand { grid-column: span 5; }
+.closing__brand img { height: 36px; width: auto; }
+.closing__brand p { margin-top: var(--s-4); color: var(--band-muted); max-width: 40ch; }
+.closing__nav { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2) var(--s-5); align-content: start; list-style: none; margin: 0; padding: 0; }
+.closing__nav a { color: var(--band-ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat; transition: background-size .25s ease; display: inline-block; padding-block: 10px; }
+.closing__nav a:hover { background-size: 100% 1px; }
+.closing__legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-7); font-size: var(--t-small); color: var(--band-muted); }
+.credits summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.credits ul { margin: var(--s-2) 0 0; padding-left: 18px; }
+.credits a { color: var(--band-ink); }
+@media (max-width: 899px) { .closing__brand, .closing__nav { grid-column: 1 / -1; } .closing__nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .closing { padding-block: var(--s-8) calc(var(--s-6) + var(--bar)); } .closing__cta .btn { width: 100%; } }
+
+/* the phone bar: the main action, off the hero's screen and off the booking page */
+.actionbar { display: none; }
+@media (max-width: 639px) {
+  .actionbar {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 18; background: var(--g-main); border-top: 1px solid var(--line);
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    transform: translateY(110%); transition: transform .25s ease; visibility: hidden;
+  }
+  .actionbar.is-shown { transform: none; visibility: visible; }
+  .actionbar .btn { width: 100%; }
+  body.has-bar { --bar: 64px; }
+}
+
+/* the booking rules, shown on arrival at the booking page as the brief asks */
+dialog.rules-dialog {
+  width: min(640px, calc(100vw - 32px)); max-height: min(86svh, 760px); padding: 0; border: 0; border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink); box-shadow: 0 24px 64px rgba(10, 16, 10, .28); display: none;
+}
+dialog.rules-dialog[open] { display: flex; flex-direction: column; }
+dialog.rules-dialog::backdrop { background: rgba(10, 16, 10, .62); }
+.rules-dialog__head { padding: var(--s-6) var(--s-6) var(--s-4); border-bottom: 1px solid var(--line); }
+.rules-dialog__head > * + * { margin-top: var(--s-2); }
+#rd-h:focus { outline: none; }
+.rules-dialog__body { padding: 0 var(--s-6); overflow-y: auto; flex: 1 1 auto; }
+.rules-dialog__foot { padding: var(--s-5) var(--s-6) var(--s-6); border-top: 1px solid var(--line); display: grid; gap: var(--s-4); }
+.check { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--action); flex: none; }
+.check.is-locked { color: var(--muted); cursor: not-allowed; }
+@media (max-width: 639px) {
+  .rules-dialog__head { padding: var(--s-5) var(--s-4) var(--s-3); }
+  .rules-dialog__body { padding: 0 var(--s-4); }
+  .rules-dialog__foot { padding: var(--s-4); }
+  .rules-dialog__foot .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html.m-enter .hero__copy [data-rise] { opacity: 1; transform: none; }
+  html.js-develop [data-develop] img { filter: none; }
+}
+</style>
+
+<script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#home" aria-label="Landscape Workshop, meeting hub home"><img src="img/lw-logo.png" alt="Landscape Workshop" width="640" height="121"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a class="nav__link" href="#agenda" data-nav="agenda">Breakout agenda</a>
+      <a class="nav__link" href="#events" data-nav="events">Events</a>
+      <a class="nav__link" href="#questions" data-nav="questions">Have Questions?</a>
+      <a class="nav__link" href="#birmingham" data-nav="birmingham">Birmingham</a>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#hotel" data-nav="hotel">Book your room</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <div class="wrap">
+    <a class="sheet__row" href="#home" data-nav="home">Home</a>
+    <a class="sheet__row" href="#agenda" data-nav="agenda">Breakout agenda</a>
+    <a class="sheet__row" href="#events" data-nav="events">Evening events</a>
+    <a class="sheet__row" href="#questions" data-nav="questions">Have Questions?</a>
+    <a class="sheet__row" href="#birmingham" data-nav="birmingham">Birmingham</a>
+    <a class="btn btn--primary" href="#hotel" data-nav="hotel">Book your room</a>
+  </div>
+</div>
+
+<main id="top" class="has-draft">
+  <details class="draft">
+    <summary class="wrap">Draft for review: 4 items left before launch</summary>
+    <div class="wrap">
+      <ol>
+        <li>The breakout agenda for Tuesday, February 23, and any Wednesday sessions, once it's set.</li>
+        <li>The Start Here video, once it's made.</li>
+        <li>Connecting the question form to the talent team's inbox at launch.</li>
+        <li>The Start Here registration table's location and hours, under When you arrive.</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- HOME -->
+  <div class="view" id="view-home" data-view="home">
+    <section class="hero" aria-labelledby="home-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-6 hero__copy">
+            <p class="eyebrow" data-rise style="--i:0">Thanks for joining us in Birmingham</p>
+            <h1 id="home-h" data-rise style="--i:1">Landscape Workshop All Company Meeting</h1>
+            <p class="hero__sub" data-rise style="--i:2">February 2027</p>
+            <p class="lead" data-rise style="--i:3">Your start and end times depend on your role. They are listed below and on your booking page.</p>
+            <div class="btn-row" data-rise style="--i:4"><a class="btn btn--primary" id="hero-cta" href="#hotel">Book your room<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+          </div>
+          <div class="span-6 start-7 hero__photo frame">
+            <img src="img/bham-skyline.jpg" alt="Downtown Birmingham's towers above the trees and lawn of Railroad Park" fetchpriority="high" width="1920" height="1283" style="object-position: 58% 50%">
+          </div>
+        </div>
+      </div>
+      <div class="hero__hills" aria-hidden="true">
+        <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false" style="color:#2c5e36;--d:.1s"><path data-hill="0"/></svg>
+        <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false" style="color:#467f30;--d:.22s"><path data-hill="1"/></svg>
+        <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false" style="color:#609f43;--d:.34s"><path data-hill="2"/></svg>
+        <svg viewBox="0 0 1600 200" preserveAspectRatio="xMidYMax slice" focusable="false" style="color:var(--g-main);animation:none"><path data-hill="3"/></svg>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="start-h">
+      <div class="wrap start-grid">
+          <div class="section-head start-head">
+            <h2 id="start-h">Start here. <span class="muted">Four things to do first.</span></h2>
+            <p class="measure">This hub has your meeting dates by role, the hotel booking link, the FAQ, evening team events and a place to send questions.</p>
+          </div>
+          <ol class="steps start-steps">
+            <li><div><h3>Look through the hub</h3><p class="muted">Find your dates by role, the <a class="link" href="#events">evening events</a> and, once it's posted, the <a class="link" href="#agenda">breakout agenda</a>.</p></div></li>
+            <li><div><h3>Read the FAQ</h3><p class="muted">Attendance, dress code, meals and travel are answered on the <a class="link" href="#questions">Have Questions?</a> tab.</p></div></li>
+            <li><div><h3>Watch the Start Here video</h3><p class="muted">A short walk-through of the meeting. Please watch it before you book. It's on its way and will play here.</p>
+              <div class="video-placeholder" style="margin-top: var(--s-4)">
+                <span class="video-placeholder__play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M4 2.2v9.6L11.5 7z" fill="currentColor"/></svg></span>
+                <p class="video-placeholder__title">Start Here video</p>
+                <p class="muted">Coming soon</p>
+              </div></div></li>
+            <li><div><h3>Book your hotel room</h3><p class="muted">After you've watched the video, and only once your travel is confirmed. The booking link closes January 18.</p></div></li>
+          </ol>
+        <aside class="board" aria-labelledby="news-h">
+          <div class="board__head"><h2 id="news-h">Announcements</h2><p>Updates from the meeting team</p></div>
+          <ol class="notes" id="news"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="roles-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="roles-h">Start and end times by role</h2>
+          <p class="muted measure">Plan to arrive by your start time. Your full schedule, with meals and evening events, is on your booking page.</p>
+        </div>
+        <table class="roles">
+          <thead><tr><th scope="col">Role</th><th scope="col">Starts</th><th scope="col">Ends</th></tr></thead>
+          <tbody id="roles-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="hotel-h">
+      <div class="wrap">
+        <p class="eyebrow" style="margin-bottom: var(--s-3)">The hotel</p>
+        <h2 id="hotel-h" class="type-moment"><a href="https://www.openstreetmap.org/search?query=2101%20Richard%20Arrington%20Jr%20Blvd%20N%2C%20Birmingham%2C%20AL%2035203">Sheraton Birmingham</a></h2>
+        <dl class="facts facts--two">
+          <div><dt>Address</dt><dd><address>2101 Richard Arrington Jr Blvd N<br>Birmingham, AL 35203</address></dd><dd><a class="link" href="tel:+12053245000">(205) 324-5000</a></dd></div>
+          <div><dt>Booking link closes</dt><dd class="num">Monday, January 18</dd><dd class="countdown" id="countdown"></dd></div>
+        </dl>
+        <h3 class="arrive-h" id="arrive-h" style="font-size: var(--t-h2)">When you arrive</h3>
+        <ul class="arrive" style="list-style: none; margin-block-end: 0; padding: 0" aria-labelledby="arrive-h">
+          <li class="arrive__item"><span class="arrive__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 17V8h3.2a2.6 2.6 0 0 1 0 5.2H10"/></svg></span>
+            <div><h3>Park in the hotel deck</h3><p>Use the Sheraton&rsquo;s parking deck. <strong>Landscape Workshop covers the cost.</strong></p></div></li>
+          <li class="arrive__item"><span class="arrive__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9.5 7V4h5v3"/><circle cx="12" cy="12" r="2"/><path d="M8.6 17.2c.8-1.4 2-2.1 3.4-2.1s2.6.7 3.4 2.1"/></svg></span>
+            <div><h3>Stop by the Start Here table</h3><p>Check in for the meeting at the Start Here registration table.</p><p>Location and hours coming soon.</p></div></li>
+          <li class="arrive__item"><span class="arrive__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17.5 12v3M20.5 12v2.2"/></svg></span>
+            <div><h3>Check in to your room</h3><p><strong>Check-in starts at 4&nbsp;PM.</strong> <span style="white-space: nowrap">Check-out</span> is 11&nbsp;AM on the day you leave.</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="home-faq-h">
+      <div class="wrap">
+        <div class="section-head--split">
+          <div class="stack-3">
+            <h2 id="home-faq-h">Have questions? <span class="muted">Start with these.</span></h2>
+            <p class="muted measure">Quick answers to what people ask most. The full FAQ, and a form for sending your own question to the talent team, are on the Have Questions? tab.</p>
+          </div>
+          <a class="btn btn--primary" href="#questions">See all FAQs<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+        <div class="qcards" id="home-faq"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOOK YOUR ROOM -->
+  <div class="view" id="view-hotel" data-view="hotel" hidden>
+    <header class="page-head">
+      <div class="wrap">
+        <h1 id="hotel-page-h">Book your hotel room</h1>
+        <p class="lead measure">We're using a custom booking link so you can book your own room at the Sheraton Birmingham. If you don't need a room, you don't need to do anything.</p>
+      </div>
+    </header>
+    <section class="section" style="padding-top: 0" aria-labelledby="dates-h">
+      <div class="wrap grid">
+        <div class="span-4 stack-5">
+          <h2 id="dates-h">Your dates by role</h2>
+          <div class="field">
+            <label for="role">Your role</label>
+            <select id="role" name="role">
+              <option value="">Choose your role</option>
+              <option value="exec">VPs / DOOs / Execs</option>
+              <option value="gm">General Managers</option>
+              <option value="am">Account Managers</option>
+              <option value="install">Install</option>
+              <option value="newbdm">New Business Development Managers (started after 10/5)</option>
+              <option value="bdm">Business Development Managers</option>
+            </select>
+          </div>
+          <p class="muted">You'll see your start and end times, the meals offered for your group and the booking link.</p>
+        </div>
+        <div class="span-7 start-6">
+          <div class="dates" id="dates" aria-live="polite">
+            <p class="dates__empty">Choose your role to see your dates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--alt" aria-labelledby="rules-h">
+      <div class="wrap grid">
+        <div class="span-5 stack-4">
+          <h2 id="rules-h">Before you book</h2>
+          <p class="muted">Please read all five points. They're the same ones shown when you open this page.</p>
+          <address class="stack-2">
+            <strong>Sheraton Birmingham</strong><br>
+            2101 Richard Arrington Jr Blvd N<br>Birmingham, AL 35203<br>
+            <a class="link" href="tel:+12053245000">(205) 324-5000</a>
+          </address>
+          <ul class="rows hotel-rows">
+            <li><span class="rows__name">Check-in</span><span class="rows__value">4 PM</span></li>
+            <li><span class="rows__name">Check-out</span><span class="rows__value">11 AM</span></li>
+            <li><span class="rows__name">Parking</span><span class="rows__value">Hotel deck, covered by LW</span></li>
+          </ul>
+          <p><a class="link" href="https://www.openstreetmap.org/search?query=2101%20Richard%20Arrington%20Jr%20Blvd%20N%2C%20Birmingham%2C%20AL%2035203">Get directions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+        </div>
+        <div class="span-7 start-6">
+          <ol class="rules" data-rules></ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="view" id="view-agenda" data-view="agenda" hidden>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Breakout agenda</h1>
+        <p class="lead measure">Breakout rooms and times will be posted here.</p>
+      </div>
+    </header>
+    <section class="section" style="padding-top: 0" aria-label="Agenda status">
+      <div class="wrap">
+        <div class="notice">
+          <svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="17" height="15.5" rx="1"/><path d="M2.5 9h17M7 2v4M15 2v4"/></svg>
+          <div class="stack-3">
+            <p class="lead"><strong>Agenda under construction.</strong> Check back later.</p>
+            <p class="muted measure">Until then, your start and end times, meals and evening events are listed under your role on the <a class="link" href="#hotel">Book your room</a> page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- EVENING EVENTS -->
+  <div class="view" id="view-events" data-view="events" hidden>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Evening team events</h1>
+        <p class="lead measure">Three nights out in downtown Birmingham, each from 6 to 8 PM with dinner included.</p>
+      </div>
+    </header>
+    <section class="section" style="padding-top: 0" aria-label="Events">
+      <div class="wrap">
+        <div class="tiles" id="tiles"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="view" id="view-questions" data-view="questions" hidden>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Have Questions?</h1>
+        <p class="lead measure">Start with the answers below. If yours isn't there, send it to the talent team with your name and LW email, and they'll reply.</p>
+        <div class="btn-row"><button class="btn btn--secondary" type="button" data-to-form>Ask your question</button></div>
+      </div>
+    </header>
+    <section class="section" style="padding-top: 0" aria-labelledby="faq-first-h">
+      <div class="wrap">
+        <h2 id="faq-first-h" style="margin-bottom: var(--s-5)">Frequently asked questions</h2>
+        <div class="faq" data-faq></div>
+      </div>
+    </section>
+    <section class="section section--alt" id="ask-sec" aria-labelledby="ask-h">
+      <div class="wrap grid">
+        <div class="span-4 stack-4">
+          <h2 id="ask-h">Didn't find your answer? <span class="muted">Send your question here.</span></h2>
+          <p class="muted">Questions go to the talent team's shared inbox. Questions about travel go to your GM.</p>
+        </div>
+        <form class="form span-7 start-6" id="ask" novalidate>
+          <div class="form__row">
+            <div class="field"><label for="q-name">Your name</label>
+              <input id="q-name" name="name" type="text" autocomplete="name" required aria-describedby="q-name-err">
+              <p class="field__error" id="q-name-err" hidden>Write your first and last name.</p></div>
+            <div class="field"><label for="q-email">LW email</label>
+              <input id="q-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="q-email-err q-email-hint">
+              <p class="field__hint" id="q-email-hint">Ends in @landscapeworkshop.com</p>
+              <p class="field__error" id="q-email-err" hidden>Write your Landscape Workshop email, ending in @landscapeworkshop.com.</p></div>
+          </div>
+          <div class="field"><label for="q-role">Your role</label>
+            <select id="q-role" name="role">
+              <option value="">Choose your role</option>
+              <option>VPs / DOOs / Execs</option><option>General Managers</option><option>Account Managers</option><option>Install</option>
+              <option>New Business Development Managers</option><option>Business Development Managers</option>
+            </select></div>
+          <div class="field"><label for="q-text">Your question</label>
+            <textarea id="q-text" name="question" required aria-describedby="q-text-err"></textarea>
+            <p class="field__error" id="q-text-err" hidden>Write your question.</p></div>
+          <div class="suggest" id="suggest" hidden aria-live="polite"><p>These answers might help</p><ul></ul></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Send your question</button></div>
+          <p class="form__status" role="status" id="q-status"></p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- BIRMINGHAM -->
+  <div class="view" id="view-birmingham" data-view="birmingham" hidden>
+    <header class="page-head">
+      <div class="wrap">
+        <h1>Getting to Birmingham</h1>
+        <p class="lead measure">The airport and the hotel. Our team doesn't handle travel, so please talk to your GM about flights and rental cars.</p>
+      </div>
+    </header>
+    <section class="section" style="padding-top: 0" aria-label="Airport and hotel">
+      <div class="wrap split">
+        <div class="split__text">
+          <div class="place-block">
+            <h2 style="margin-bottom: var(--s-4)">Birmingham-Shuttlesworth International Airport</h2>
+            <address class="lead">5900 Messer Airport Hwy<br>Birmingham, AL 35212</address>
+            <ul class="rows" style="margin-top: var(--s-5)">
+              <li><span class="rows__name">Airport code</span><span class="rows__value">BHM</span></li>
+              <li><span class="rows__name">To the hotel</span><span class="rows__value">About 5 miles by car</span></li>
+              <li><span class="rows__name">Getting there</span><span class="rows__value">Uber or another rideshare</span></li>
+              <li><span class="rows__name">Flights and rental cars</span><span class="rows__value">Ask your GM</span></li>
+            </ul>
+            <p style="margin-top: var(--s-4)"><a class="link" href="https://www.openstreetmap.org/search?query=Birmingham-Shuttlesworth%20International%20Airport">Get directions<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></p>
+          </div>
+          <div class="place-block">
+            <h3>Sheraton Birmingham</h3>
+            <address>2101 Richard Arrington Jr Blvd N, Birmingham, AL 35203<br><a class="link" href="tel:+12053245000">(205) 324-5000</a></address>
+            <ul class="rows" style="margin-top: var(--s-4)">
+              <li><span class="rows__name">Check-in</span><span class="rows__value">4 PM</span></li>
+              <li><span class="rows__name">Check-out</span><span class="rows__value">11 AM</span></li>
+              <li><span class="rows__name">Parking</span><span class="rows__value">Hotel deck, covered by Landscape Workshop</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="frame split__photo" data-develop><img src="img/vulcan.jpg" alt="The Vulcan statue, Birmingham's iron landmark on Red Mountain" loading="lazy" width="900" height="1350"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="closing" id="contact">
+  <div class="wrap">
+    <div class="closing__cta" id="close">
+      <div>
+        <h2>Book your room by January 18</h2>
+        <p class="muted">After that, book directly with the Sheraton using your Ramp card.</p>
+      </div>
+      <a class="btn btn--primary" href="#hotel">Book your room<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="closing__brand">
+        <img src="img/lw-logo.png" alt="Landscape Workshop" width="640" height="121" loading="lazy">
+        <p>All Company Meeting 2027, February 22 to 26, at the Sheraton Birmingham in Uptown.</p>
+      </div>
+      <ul class="closing__nav">
+        <li><a href="#hotel">Book your room</a></li>
+        <li><a href="#agenda">Breakout agenda</a></li>
+        <li><a href="#events">Evening events</a></li>
+        <li><a href="#questions">Have Questions?</a></li>
+        <li><a href="#birmingham">Birmingham</a></li>
+      </ul>
+      <div class="closing__legal">
+        <span>&copy; 2026 Landscape Workshop</span>
+        <details class="credits">
+          <summary>Photographs via Wikimedia Commons</summary>
+          <ul>
+            <li><a href="https://commons.wikimedia.org/wiki/File:Birmingham_Skyline,_Alabama_(27864996195).jpg">Birmingham skyline from Railroad Park</a>, Tony Webster, CC BY-SA 2.0</li>            <li><a href="https://commons.wikimedia.org/wiki/File:Vulcan_statue,_Birmingham,_Alabama_LCCN2010639398.tif">Vulcan statue</a>, Carol M. Highsmith, public domain</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" id="actionbar" aria-label="Quick action">
+  <a class="btn btn--primary" href="#hotel">Book your room</a>
+</nav>
+
+<dialog class="rules-dialog" id="rules-dialog" aria-labelledby="rd-h" aria-describedby="rd-sub">
+  <div class="rules-dialog__head">
+    <h2 id="rd-h" tabindex="-1" autofocus>Read this before you book</h2>
+    <p class="muted" id="rd-sub">Rooms are limited and bookings can't be changed. Please read all five points.</p>
+  </div>
+  <div class="rules-dialog__body" id="rd-body"><ol class="rules" data-rules></ol></div>
+  <div class="rules-dialog__foot">
+    <label class="check is-locked" id="rd-check-label"><input type="checkbox" id="rd-check" disabled> <span id="rd-check-text">Scroll to the end to confirm you've read all five points</span></label>
+    <div class="btn-row">
+      <button class="btn btn--primary" type="button" id="rd-continue" disabled>Continue to booking</button>
+      <a class="btn btn--secondary" href="#home" id="rd-back">Back to home</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var BOOK_URL = 'https://book.passkey.com/event/51360736/owner/16607/home';
+  var ALL = ['exec', 'gm', 'am', 'install', 'newbdm', 'bdm'];
+  var ROLE_NAMES = {
+    exec: 'VPs / DOOs / Execs', gm: 'General Managers', am: 'Account Managers', install: 'Install',
+    newbdm: 'New Business Development Managers', bdm: 'Business Development Managers'
+  };
+  var DAYS = [
+    { id: 'mon', short: 'Mon', date: 'Feb 22', long: 'Monday, Feb 22' },
+    { id: 'tue', short: 'Tue', date: 'Feb 23', long: 'Tuesday, Feb 23' },
+    { id: 'wed', short: 'Wed', date: 'Feb 24', long: 'Wednesday, Feb 24' },
+    { id: 'thu', short: 'Thu', date: 'Feb 25', long: 'Thursday, Feb 25' },
+    { id: 'fri', short: 'Fri', date: 'Feb 26', long: 'Friday, Feb 26' }
+  ];
+  var ITEMS = [
+    { d: 'mon', t: '', what: 'Breakfast', kind: 'meal', who: ['exec'], label: 'VPs, DOOs and execs' },
+    { d: 'mon', t: '9:00 AM', what: 'Meeting starts', kind: 'session', who: ['exec'], label: 'VPs, DOOs and execs' },
+    { d: 'mon', t: '', what: 'Lunch', kind: 'meal', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'GMs and above, all BDMs' },
+    { d: 'mon', t: '12:00 PM', what: 'GMs and all BDMs start', kind: 'session', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'GMs and above, all BDMs' },
+    { d: 'mon', t: '6:00 PM', e: '8:00 PM', what: 'Paramount', kind: 'evening', who: ['exec', 'gm'], label: 'GMs, VPs, DOOs and execs' },
+    { d: 'mon', t: '6:00 PM', e: '8:00 PM', what: 'Monday Night Brewing', kind: 'evening', who: ['bdm', 'newbdm'], label: 'All BDMs' },
+    { d: 'tue', t: '', what: 'Breakfast', kind: 'meal', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'Everyone at the hotel' },
+    { d: 'tue', t: '8:00 AM', what: 'Morning session', kind: 'session', who: ['exec', 'gm', 'bdm', 'newbdm'], label: 'Everyone who arrived Monday: GMs and above, all BDMs' },
+    { d: 'tue', t: '', what: 'Lunch', kind: 'meal', who: ALL, label: 'Served before the 12 PM All Company session' },
+    { d: 'tue', t: '12:00 PM', what: 'All Company session', kind: 'session', who: ALL, label: 'Account Managers and Install join' },
+    { d: 'tue', t: '6:00 PM', e: '8:00 PM', what: 'Topgolf', kind: 'evening', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '', what: 'Breakfast', kind: 'meal', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '8:00 AM', what: 'All Company session', kind: 'session', who: ALL, label: 'Everyone' },
+    { d: 'wed', t: '12:00 PM', what: 'Meeting ends', kind: 'end', who: ['exec', 'gm', 'am', 'install', 'bdm'], label: 'Everyone except New BDMs. No lunch served.' },
+    { d: 'wed', t: '12:00 PM', what: 'Afternoon sessions', kind: 'session', who: ['newbdm'], label: 'TBD' },
+    { d: 'thu', t: '', what: 'Breakfast', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
+    { d: 'thu', t: '8:00 AM', e: '5:00 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'Full day' },
+    { d: 'thu', t: '', what: 'Lunch', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
+    { d: 'fri', t: '', what: 'Breakfast', kind: 'meal', who: ['newbdm'], label: 'At the hotel' },
+    { d: 'fri', t: '8:00 AM', e: '4:30 PM', what: 'New BDM sessions', kind: 'session', who: ['newbdm'], label: 'New BDMs' },
+    { d: 'fri', t: '', what: 'Lunch', kind: 'meal', who: ['newbdm'], label: 'At the hotel' }
+  ];
+  var SPANS = {
+    exec: { start: 'Mon, Feb 22 at 9:00 AM', note: '', end: 'Wed, Feb 24 at 12:00 PM',
+      early: 'Your meeting begins at 9:00 AM on Monday. If you can\u2019t fly in that morning, plan to arrive Sunday, Feb 21.' },
+    gm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
+    bdm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Wed, Feb 24 at 12:00 PM' },
+    newbdm: { start: 'Mon, Feb 22 at 12:00 PM', note: '', end: 'Fri, Feb 26 at 4:30 PM' },
+    am: { start: 'Tue, Feb 23 at 12:00 PM', note: 'Lunch is served before the 12 PM start', end: 'Wed, Feb 24 at 12:00 PM' },
+    install: { start: 'Tue, Feb 23 at 12:00 PM', note: 'Lunch is served before the 12 PM start', end: 'Wed, Feb 24 at 12:00 PM' }
+  };
+  var EVENTS = [
+    { name: 'Paramount', day: 'Monday, Feb 22', what: 'Bar and arcade in downtown Birmingham', who: 'GMs, VPs, DOOs and execs', addr: '200 20th St N, Birmingham, AL 35203', site: 'https://paramountbirmingham.com/' },
+    { name: 'Monday Night Brewing', day: 'Monday, Feb 22', what: 'The brewery’s Birmingham Social Club', who: 'All BDMs', addr: '14 12th St S, Birmingham, AL 35233', site: 'https://mondaynightbrewing.com/location/social-club/' },
+    { name: 'Topgolf', day: 'Tuesday, Feb 23', what: 'Driving range bays with dinner', who: 'Everyone', addr: '1111 24th St N, Birmingham, AL 35234', site: 'https://topgolf.com/us/birmingham/' }
+  ];
+  var RULES = [
+    'The booking link expires on <strong>January 18</strong>. If you haven’t booked by then, <strong>you’ll need to contact the Sheraton directly</strong> and book with your Ramp card.',
+    'Rooms are limited and reservations can’t be changed, so <strong>don’t book until your travel is confirmed</strong>. You’re responsible for booking your own travel.',
+    'Need a room before or after your group’s meeting dates? You’ll need <strong>your VP’s approval</strong>. Extra nights are only for when it’s <strong>not possible</strong> to arrive and leave within your meeting dates.',
+    'When the booking asks for a credit card, use your <strong>Ramp card</strong>. It <strong>won’t be charged</strong>. The hotel places a <strong>$75 hold</strong> at check-in.',
+    'Questions about the booking link or the hotel? <a class="link" href="#questions" data-to-form>Send us your question</a> on the Have Questions? tab.'
+  ];
+  var FAQ = [
+    { q: 'Is attendance required for all sessions?', home: 1, a: ['Yes. Every session is required. Attendance is tracked by scanning the barcode on your name tag at the door of each meeting room.'],
+      k: ['attend', 'attendance', 'required', 'require', 'mandatory', 'skip', 'miss', 'session', 'barcode', 'badge', 'name tag', 'scan', 'leave early'] },
+    { q: 'What should I wear?', home: 1, a: ['Business casual. Khakis and LW-branded polos are fine.', 'Bring a jacket. The hotel’s temperature goes up and down all day.'],
+      k: ['dress', 'wear', 'attire', 'clothes', 'clothing', 'jacket', 'polo', 'khaki', 'casual', 'jeans', 'cold', 'temperature', 'shoes'] },
+    { q: 'How do I book flights, rental cars and other travel?', home: 1, a: ['Our team doesn’t handle transportation. Please talk to your GM about travel arrangements.'],
+      k: ['flight', 'fly', 'airline', 'plane', 'rental', 'car', 'travel', 'uber', 'lyft', 'drive', 'driving', 'transportation', 'mileage', 'gas', 'reimburse'] },
+    { q: 'Where do I park?', a: ['In the Sheraton’s parking deck. Landscape Workshop covers the cost.'],
+      k: ['park', 'parking', 'deck', 'garage', 'valet', 'lot', 'car', 'drive', 'driving'] },
+    { q: 'When is the last day to book my hotel room?', a: ['January 18. After that, you’ll need to contact the Sheraton directly and book with your Ramp card.'],
+      k: ['book', 'booking', 'deadline', 'last day', 'room', 'hotel', 'reservation', 'reserve', 'january', 'expire', 'link', 'ramp', 'card', 'night', 'check in', 'check-in'] },
+    { q: 'What time is hotel check-in and check-out?', a: ['Check-in starts at 4 PM. Check-out is 11 AM on the day you leave.'],
+      k: ['check in', 'check-in', 'checkin', 'check out', 'check-out', 'checkout', 'arrive', 'arrival', 'early', 'late', 'luggage', 'bags', 'leave', 'depart'] },
+    { q: 'What meals are provided?', a: ['Breakfast, lunch, snacks and drinks are available at the hotel during the meeting. The meals for your group are listed under your role on the <a class="link" href="#hotel">Book your room</a> page.', 'The evening events include dinner.'],
+      k: ['meal', 'meals', 'food', 'breakfast', 'lunch', 'dinner', 'snack', 'eat', 'drink', 'drinks', 'coffee', 'refreshment', 'hungry'] },
+    { q: 'Can you accommodate food allergies?', a: ['Every meal includes a vegetarian option, but it’s usually limited.', 'If you have a severe allergy, please <a class="link" href="#questions" data-to-form>send us a question</a> to let us know.'],
+      k: ['allergy', 'allergies', 'allergic', 'vegetarian', 'vegan', 'gluten', 'dietary', 'diet', 'nut', 'dairy', 'celiac', 'kosher', 'halal'] }
+  ];
+
+  var state = { role: '', ack: false, view: 'home' };
+  try { state.role = localStorage.getItem('lw-role') || ''; } catch (e) {}
+  if (state.role && !ROLE_NAMES[state.role]) state.role = '';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function mapUrl(q) { return 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(q); }
+  function timeRange(it) {
+    if (!it.t) return '';
+    if (!it.e) return it.t;
+    var a = it.t.split(' '), b = it.e.split(' ');
+    return a[1] === b[1] ? a[0] + '–' + it.e : it.t + '–' + it.e;
+  }
+  var ARROW = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6h8"/><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+
+  /* rules, FAQ, events */
+  document.querySelectorAll('[data-rules]').forEach(function (ol) {
+    ol.innerHTML = RULES.map(function (r) { return '<li><p>' + r + '</p></li>'; }).join('');
+  });
+  document.querySelectorAll('[data-faq]').forEach(function (box) {
+    box.innerHTML = FAQ.map(function (f) {
+      return '<div class="faq__item"><h3>' + esc(f.q) + '</h3>' + f.a.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>';
+    }).join('');
+  });
+  document.getElementById('home-faq').innerHTML = FAQ.filter(function (f) { return f.home; }).map(function (f) {
+    return '<article class="qcard"><h3>' + esc(f.q) + '</h3>' + f.a.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</article>';
+  }).join('');
+  document.getElementById('tiles').innerHTML = EVENTS.map(function (ev) {
+    return '<article class="tile"><div class="tile__when"><span>' + esc(ev.day) + '</span><span class="num">6–8 PM</span></div>' +
+      '<h3>' + esc(ev.name) + '</h3><p class="muted">' + esc(ev.what) + '</p>' +
+      '<dl><div><dt>Who’s going</dt><dd>' + esc(ev.who) + '</dd></div><div><dt>Address</dt><dd><address>' + esc(ev.addr) + '</address></dd></div><div><dt>Dinner</dt><dd>Included</dd></div></dl>' +
+      '<p class="tile__links"><a class="link" href="' + esc(ev.site) + '" target="_blank" rel="noopener" aria-label="' + esc(ev.name) + ' website, opens in a new tab">Visit website' + ARROW + '</a>' +
+      '<a class="link" href="' + mapUrl(ev.addr) + '">Get directions' + ARROW + '</a></p></article>';
+  }).join('');
+
+  /* announcements: add new ones at the top. date is 'YYYY-MM-DD', or '' to show none */
+  var NEWS = [
+    { date: '2026-12-04', title: 'Hotel booking is open',
+      body: ['The 2027 All Company Meeting is fast approaching. We’re using a custom booking link so you can book your own room at the Sheraton Birmingham. If you don’t need a hotel room, no action is needed.',
+             'Please book by January 18, and only once your travel is confirmed.'],
+      link: { href: '#hotel', text: 'Read the booking details' } }
+  ];
+  (function () {
+    var box = document.getElementById('news'); if (!box) return;
+    if (!NEWS.length) { box.innerHTML = '<li class="note note--empty"><p>No announcements yet. Updates from the meeting team will show up here.</p></li>'; return; }
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    box.innerHTML = NEWS.map(function (n) {
+      var meta = '';
+      if (n.date) {
+        var d = new Date(n.date + 'T00:00:00');
+        var days = Math.round((today - d) / 86400000);
+        meta = '<p class="note__meta">' + (days >= 0 && days <= 7 ? '<span class="note__new">New</span>' : '') +
+          '<time datetime="' + n.date + '">' + d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '</time></p>';
+      }
+      return '<li class="note">' + meta + '<h3>' + esc(n.title) + '</h3>' +
+        n.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        (n.link ? '<p><a class="link" href="' + n.link.href + '">' + esc(n.link.text) + ARROW + '</a></p>' : '') + '</li>';
+    }).join('');
+  })();
+
+  /* countdown to the booking deadline, counting up once when it comes into view */
+  (function () {
+    var el = document.getElementById('countdown'); if (!el) return;
+    var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((new Date(2027, 0, 18) - today) / 86400000);
+    if (days < 0) { el.innerHTML = '<span class="countdown__label">The link has closed. Book with the Sheraton directly.</span>'; return; }
+    if (days === 0) { el.innerHTML = '<span class="countdown__n">Today</span><span class="countdown__label">is the last day to book</span>'; return; }
+    el.innerHTML = '<span class="countdown__n">' + days + '</span><span class="countdown__label">' + (days === 1 ? 'day' : 'days') + ' left to book</span>';
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var n = el.querySelector('.countdown__n');
+    var countIO = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      countIO.disconnect();
+      var t0 = performance.now();
+      (function tick(t) {
+        var k = Math.min(1, Math.max(0, (t - t0) / 900));
+        n.textContent = Math.round(days * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, { threshold: 0.6 });
+    countIO.observe(el);
+  })();
+
+  /* your dates by role */
+  var roleSel = document.getElementById('role');
+  var datesBox = document.getElementById('dates');
+  function renderDates() {
+    var r = state.role;
+    roleSel.value = r;
+    if (!r) { datesBox.innerHTML = '<p class="dates__empty">Choose your role to see your dates.</p>'; return; }
+    var sp = SPANS[r];
+    var days = DAYS.map(function (d) {
+      var its = ITEMS.filter(function (it) { return it.d === d.id && it.who.indexOf(r) > -1; });
+      if (!its.length) return '';
+      return '<li><div class="day-list__day">' + d.short + '<span>' + d.date + '</span></div><ul class="day-list__items">' + its.map(function (it) {
+        var what = it.kind === 'tbd' ? '<span class="tbd">' + esc(it.label) + '</span>' :
+          '<span class="' + (it.kind === 'meal' ? 'kind-meal' : '') + '">' + esc(it.what) + (it.kind === 'evening' ? ', dinner included' : '') + '</span>';
+        return '<li><span class="t">' + (timeRange(it) || ' ') + '</span>' + what + '</li>';
+      }).join('') + '</ul></li>';
+    }).join('');
+    var book = state.ack
+      ? '<a class="btn btn--primary" href="' + BOOK_URL + '" target="_blank" rel="noopener">Start your reservation' + ARROW + '</a><p class="muted" style="font-size:14px">Opens the Sheraton’s booking page for Landscape Workshop.</p>'
+      : '<button class="btn btn--primary" type="button" data-open-rules>Read the booking details first</button><p class="muted" style="font-size:14px">The booking link appears once you’ve read the five points.</p>';
+    datesBox.innerHTML =
+      '<div class="dates__head"><h3>' + esc(ROLE_NAMES[r]) + '</h3></div>' +
+      '<dl class="dates__span"><div><dt>Arrive by</dt><dd>' + sp.start + (sp.note ? '<small>' + sp.note + '</small>' : '') + '</dd></div><div><dt>Meeting ends</dt><dd>' + sp.end + '</dd></div></dl>' +
+      '<ul class="day-list">' + days + '</ul>' +
+      (sp.early ? '<p class="early"><strong>Early start.</strong> ' + sp.early + '</p>' : '') +
+      '<div class="dates__book">' + book + '</div>';
+  }
+  document.getElementById('roles-body').innerHTML = ALL.map(function (r) {
+    var sp = SPANS[r];
+    return '<tr><th scope="row">' + esc(ROLE_NAMES[r]) + (r === 'newbdm' ? '<small>Started after 10/5</small>' : '') +
+      (sp.early ? '<br><span class="early-tag">Early start: consider arriving Sunday, Feb 21</span>' : '') + '</th>' +
+      '<td data-label="Starts">' + sp.start + '</td><td data-label="Ends">' + sp.end + '</td></tr>';
+  }).join('');
+  roleSel.addEventListener('change', function () {
+    state.role = roleSel.value;
+    try { localStorage.setItem('lw-role', state.role); } catch (e) {}
+    renderDates();
+  });
+  datesBox.addEventListener('click', function (e) { if (e.target.closest('[data-open-rules]')) openRules(); });
+
+  /* the booking rules dialog */
+  var dlg = document.getElementById('rules-dialog');
+  var rdBody = document.getElementById('rd-body');
+  var rdCheck = document.getElementById('rd-check');
+  var rdLabel = document.getElementById('rd-check-label');
+  var rdText = document.getElementById('rd-check-text');
+  var rdGo = document.getElementById('rd-continue');
+  function unlockCheck() {
+    if (!rdCheck.disabled) return;
+    rdCheck.disabled = false; rdLabel.classList.remove('is-locked');
+    rdText.textContent = 'I’ve read all five points';
+  }
+  function checkScrolled() { if (rdBody.scrollTop + rdBody.clientHeight >= rdBody.scrollHeight - 8) unlockCheck(); }
+  function openRules() {
+    if (!dlg || dlg.open) return;
+    rdCheck.checked = false; rdGo.disabled = true;
+    try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    rdBody.scrollTop = 0;
+    requestAnimationFrame(checkScrolled);
+  }
+  rdBody.addEventListener('scroll', checkScrolled, { passive: true });
+  rdCheck.addEventListener('change', function () { rdGo.disabled = !rdCheck.checked; });
+  rdGo.addEventListener('click', function () {
+    state.ack = true; dlg.close(); renderDates();
+    datesBox.setAttribute('tabindex', '-1'); datesBox.focus({ preventScroll: true });
+  });
+  dlg.addEventListener('cancel', function (e) { e.preventDefault(); });
+  document.getElementById('rd-back').addEventListener('click', function () { dlg.close(); });
+
+  /* questions: suggest answers while typing, check the fields on send */
+  var qText = document.getElementById('q-text');
+  var suggest = document.getElementById('suggest');
+  function matches(text) {
+    var t = ' ' + text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ') + ' ';
+    return FAQ.map(function (f, i) {
+      var score = 0; f.k.forEach(function (k) { if (t.indexOf(' ' + k) > -1) score++; }); return { i: i, score: score };
+    }).filter(function (m) { return m.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+  }
+  var sugTimer;
+  qText.addEventListener('input', function () {
+    clearTimeout(sugTimer);
+    sugTimer = setTimeout(function () {
+      var m = qText.value.trim().length > 3 ? matches(qText.value) : [];
+      if (!m.length) { suggest.hidden = true; return; }
+      suggest.querySelector('ul').innerHTML = m.map(function (x) {
+        var f = FAQ[x.i];
+        return '<li><details><summary>' + esc(f.q) + '</summary>' + f.a.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</details></li>';
+      }).join('');
+      suggest.hidden = false;
+    }, 250);
+  });
+  var form = document.getElementById('ask');
+  var status = document.getElementById('q-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fields = [
+      { el: document.getElementById('q-name'), ok: function (v) { return v.trim().length > 1; } },
+      { el: document.getElementById('q-email'), ok: function (v) { return /^[^\s@]+@landscapeworkshop\.com$/i.test(v.trim()); } },
+      { el: qText, ok: function (v) { return v.trim().length > 3; } }
+    ];
+    var bad = 0, first = null;
+    fields.forEach(function (f) {
+      var err = document.getElementById(f.el.id + '-err');
+      var good = f.ok(f.el.value);
+      f.el.setAttribute('aria-invalid', good ? 'false' : 'true');
+      err.hidden = good;
+      if (!good) { bad++; if (!first) first = f.el; }
+    });
+    status.classList.remove('is-draft');
+    if (bad) { status.textContent = bad === 1 ? 'One field needs a fix.' : bad + ' fields need a fix.'; first.focus(); return; }
+    status.classList.add('is-draft');
+    status.textContent = 'This is the review draft, so nothing was sent. On the live site your question goes to the talent team’s inbox with your name and LW email, and they reply there.';
+  });
+
+  /* links that take you to the question form, from any tab */
+  var wantForm = false;
+  function toForm() {
+    var sec = document.getElementById('ask-sec'); if (!sec) return;
+    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    setTimeout(function () { try { document.getElementById('q-name').focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 600);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-to-form]'); if (!t) return;
+    e.preventDefault();
+    if (state.view === 'questions') toForm(); else { wantForm = true; location.hash = 'questions'; }
+  });
+
+  /* views: one per tab, routed on the hash */
+  var VIEWS = ['home', 'hotel', 'agenda', 'events', 'questions', 'birmingham'];
+  var sheet = document.getElementById('sheet');
+  var toggle = document.querySelector('.nav__toggle');
+  var bar = document.getElementById('actionbar');
+  var closeRow = document.getElementById('close');
+  var heroVisible = true;
+  function setMenu(open) {
+    sheet.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () { setMenu(!sheet.classList.contains('is-open')); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  function updateBar() {
+    var show = state.view !== 'hotel' && !(state.view === 'home' && heroVisible);
+    bar.classList.toggle('is-shown', show);
+    document.body.classList.toggle('has-bar', show);
+    bar.toggleAttribute('inert', !show);
+  }
+  function route() {
+    var v = (location.hash || '').slice(1);
+    if (v === 'calendar') v = 'agenda';
+    if (v === 'faq') v = 'questions';
+    if (VIEWS.indexOf(v) < 0) v = 'home';
+    var changed = v !== state.view;
+    state.view = v;
+    if (v !== 'hotel' && dlg.open) dlg.close();
+    document.querySelectorAll('.view').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== v; });
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.getAttribute('data-nav') === v && !a.classList.contains('btn')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    closeRow.hidden = v === 'hotel';
+    setMenu(false);
+    if (changed) { if (wantForm && v === 'questions') requestAnimationFrame(toForm); else window.scrollTo(0, 0); }
+    wantForm = false;
+    if (v === 'home') requestAnimationFrame(function () { layoutSteps(); drift(); });
+    if (v === 'hotel' && !state.ack) setTimeout(openRules, changed ? 250 : 0);
+    updateBar();
+  }
+  window.addEventListener('hashchange', route);
+
+  if ('IntersectionObserver' in window) {
+    var heroCta = document.getElementById('hero-cta');
+    new IntersectionObserver(function (es) { heroVisible = es[0].isIntersecting; updateBar(); }).observe(heroCta);
+    if (!reduce) {
+      document.documentElement.classList.add('js-develop');
+      var dev = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-developed'); dev.unobserve(en.target); } });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('[data-develop]').forEach(function (el) { dev.observe(el); });
+    }
+  }
+
+  /* home page depth: the hills and the photo drift at their own speeds as the banner scrolls away,
+     and the path through the four steps fills in as you read down them */
+  var hero = document.querySelector('.hero');
+  var hillSvgs = hero ? hero.querySelectorAll('.hero__hills svg') : [];
+  var heroImg = hero ? hero.querySelector('.hero__photo img') : null;
+  var DRIFT = [0.3, 0.18, 0.08, 0];
+  var stepsEl = document.querySelector('.start-steps');
+  var railTop = 0, railH = 0, badgeY = [], ticking = false;
+  (function () {
+    function rand(seed) { var s = seed; return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; }; }
+    function slope(a, b, x) { var t = Math.max(0, Math.min(1, x / 1600)); t = t * t * (3 - 2 * t); return a + (b - a) * t; }
+    function canopy(a, b, seed) {
+      var r = rand(seed), x = -40, d = 'M-40 260L-40 ' + slope(a, b, -40).toFixed(1);
+      while (x < 1640) {
+        var w = 36 + r() * 44, x2 = x + w, rx = w / 2, ry = rx * (0.8 + r() * 0.5);
+        d += 'A' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 0 1 ' + x2.toFixed(1) + ' ' + (slope(a, b, x2) + (r() - 0.5) * 12).toFixed(1);
+        x = x2;
+      }
+      return d + 'L1640 260Z';
+    }
+    function rolling(a, b, amp, f, ph) {
+      var pts = [];
+      for (var x = -40; x <= 1640; x += 20) pts.push(x + ' ' + (slope(a, b, x) + amp * Math.sin(x * f + ph) + amp * 0.45 * Math.sin(x * f * 2.3 + ph * 1.7)).toFixed(1));
+      return 'M-40 260L' + pts.join('L') + 'L1640 260Z';
+    }
+    var shapes = [canopy(134, 100, 7), rolling(150, 118, 7, 0.006, 0.8), rolling(172, 152, 5, 0.0045, 2.1), rolling(191, 187, 3, 0.008, 1.3)];
+    document.querySelectorAll('[data-hill]').forEach(function (p) { p.setAttribute('d', shapes[+p.getAttribute('data-hill')]); });
+  })();
+  function paintSteps() {
+    if (!stepsEl || !railH) return;
+    var top = stepsEl.getBoundingClientRect().top, line = window.innerHeight * 0.62;
+    var p = reduce ? 1 : Math.max(0, Math.min(1, (line - top - railTop) / railH));
+    stepsEl.style.setProperty('--p', p.toFixed(3));
+    Array.prototype.forEach.call(stepsEl.children, function (li, i) { li.classList.toggle('is-reached', reduce || top + badgeY[i] <= line); });
+  }
+  function layoutSteps() {
+    if (!stepsEl || !stepsEl.offsetHeight) return;
+    badgeY = Array.prototype.map.call(stepsEl.children, function (li) { return li.offsetTop + parseFloat(getComputedStyle(li).paddingTop) + 22; });
+    railTop = badgeY[0]; railH = badgeY[badgeY.length - 1] - railTop;
+    stepsEl.style.setProperty('--rail-top', railTop + 'px');
+    stepsEl.style.setProperty('--rail-h', railH + 'px');
+    paintSteps();
+  }
+  function drift() {
+    ticking = false;
+    if (state.view !== 'home') return;
+    if (!reduce && hero) {
+      var y = Math.min(window.scrollY || 0, hero.offsetHeight);
+      for (var i = 0; i < hillSvgs.length; i++) hillSvgs[i].style.translate = '0 ' + (y * DRIFT[i]).toFixed(1) + 'px';
+      if (heroImg) heroImg.style.translate = '0 ' + (y * 0.05).toFixed(1) + 'px';
+    }
+    paintSteps();
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
+  window.addEventListener('resize', function () { layoutSteps(); drift(); });
+  if ('ResizeObserver' in window && stepsEl) { var stepsRO = new ResizeObserver(layoutSteps); stepsRO.observe(stepsEl); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutSteps);
+
+  state.view = '';
+  renderDates(); route();
+  requestAnimationFrame(function () { requestAnimationFrame(function () { document.documentElement.classList.add('m-enter-done'); }); });
+})();
+</script>
+
+</body>
+</html>
